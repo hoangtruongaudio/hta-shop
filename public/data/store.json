@@ -1,0 +1,12 @@
+{
+  "name": "HOÀNG TRƯỜNG AUDIO",
+  "phone": "0985500095",
+  "phoneDisplay": "0985 500 095",
+  "email": "hoangtruongaudio@gmail.com",
+  "address": "Đường 428, Đại Xuyên, TP. Hà Nội",
+  "demoPricing": false,
+  "paymentMethod": "COD",
+  "shippingNotice": "Miễn phí vận chuyển",
+  "orderNotice": "Shop sẽ liên hệ qua số điện thoại để xác nhận sản phẩm, giá bán và thời gian giao hàng.",
+  "freeShipping": true
+}

@@ -1,0 +1,897 @@
+[
+  {
+    "id": "pro2-anc",
+    "name": "Pro Gen 2 ANC",
+    "image": "assets/products/pro2/product.webp",
+    "price": 289000,
+    "category": "KHỬ ỒN CHỦ ĐỘNG",
+    "kicker": "ĐỂ THẾ GIỚI DỊU LẠI",
+    "shortName": "Pro Gen 2",
+    "edition": "ANC",
+    "tagline": "Nút silicone. Có ANC và xuyên âm.",
+    "description": "Thích đeo nút tai, cần chuyển linh hoạt giữa khử ồn và nghe xung quanh.",
+    "tags": [
+      "Popup & xem pin",
+      "Mic đàm thoại"
+    ],
+    "storyTitle": "Một chạm.<br>Đổi không gian.",
+    "storyDescription": "Nghe theo cách bạn muốn: tập trung vào âm nhạc hoặc lắng nghe âm thanh xung quanh với chế độ xuyên âm.",
+    "features": [
+      [
+        "bluetooth",
+        "Popup kết nối & xem pin",
+        "Mở hộp gần điện thoại tương thích để hiển thị popup. Xem mức pin tai nghe và hộp theo phiên bản được hỗ trợ."
+      ],
+      [
+        "sound",
+        "Mic đàm thoại",
+        "Gọi điện khi đang đeo tai nghe. Nhắn shop để xem video thử mic với nhu cầu sử dụng của bạn."
+      ],
+      [
+        "sound",
+        "ANC & Xuyên âm",
+        "Chọn khử ồn khi muốn tập trung, chuyển xuyên âm khi cần nghe môi trường xung quanh."
+      ]
+    ],
+    "specs": [
+      [
+        "Kiểu tai nghe",
+        "Không dây · In-ear"
+      ],
+      [
+        "Khử ồn / Xuyên âm",
+        "Có ANC và chế độ xuyên âm"
+      ],
+      [
+        "Kết nối",
+        "Bluetooth 5.3"
+      ],
+      [
+        "Thời lượng pin",
+        "Shop xác nhận theo lô và chế độ sử dụng"
+      ],
+      [
+        "Micro đàm thoại",
+        "Nhắn shop để xem video thử mic"
+      ],
+      [
+        "Tiện ích",
+        "Popup, đổi tên, hiển thị pin"
+      ],
+      [
+        "Bảo hành",
+        "12 tháng"
+      ],
+      [
+        "Đổi mới",
+        "1 đổi 1 trong 6 tháng với lỗi sản xuất theo điều kiện bảo hành"
+      ]
+    ],
+    "motion": {
+      "model": "pro2",
+      "atlas": "assets/products/pro2/motion.webp",
+      "frontCut": 46
+    },
+    "media": {
+      "product": "assets/products/pro2/product.webp",
+      "lifestyle": "assets/products/pro2/lifestyle-1536.webp",
+      "gallery": [
+        {
+          "src": "assets/products/pro2/lifestyle-1536.webp",
+          "alt": "Pro Gen 2 ANC trong không gian sử dụng hằng ngày"
+        },
+        {
+          "src": "assets/products/pro2/product.webp",
+          "alt": "Thiết kế tai nghe và hộp sạc Pro Gen 2 ANC"
+        }
+      ]
+    },
+    "details": {
+      "eyebrow": "THIẾT KẾ CHO NHỊP SỐNG CỦA BẠN",
+      "headline": [
+        "Một khoảng riêng.",
+        "Trọn vẹn âm nhạc."
+      ],
+      "intro": "Một khoảng riêng cho bài nhạc yêu thích. Chuyển giữa khử ồn và xuyên âm theo không gian quanh bạn.",
+      "highlights": [
+        {
+          "value": "Popup",
+          "label": "Kết nối trên máy tương thích"
+        },
+        {
+          "value": "Mức pin",
+          "label": "Kiểm tra ngay trên điện thoại"
+        },
+        {
+          "value": "Mic",
+          "label": "Hỗ trợ đàm thoại"
+        }
+      ],
+      "designTitle": [
+        "Từng đường nét.",
+        "Thêm một chút mê."
+      ],
+      "designText": "Một thiết kế gọn gàng để cất vào túi, mang theo đến góc làm việc hoặc những khoảng nghỉ trong ngày. Shop hướng dẫn để bạn bắt đầu sử dụng dễ dàng.",
+      "connectionTitle": [
+        "Kết nối một lần.",
+        "Bật nhạc mỗi ngày."
+      ],
+      "connectionSteps": [
+        {
+          "title": "Mở hộp tai nghe",
+          "text": "Đảm bảo tai nghe còn pin và sẵn sàng ghép đôi."
+        },
+        {
+          "title": "Mở Bluetooth trên điện thoại",
+          "text": "Chọn tên tai nghe trong danh sách thiết bị để kết nối."
+        },
+        {
+          "title": "Chọn bài nhạc yêu thích",
+          "text": "Làm quen thao tác điều khiển theo video hướng dẫn của shop."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Điện thoại của mình có hiện popup và mức pin không?",
+          "answer": "Popup và cách hiển thị pin phụ thuộc điện thoại, hệ điều hành và phiên bản tai nghe. Nhắn shop tên máy trước khi mua để xác nhận cách kết nối và xem pin phù hợp. Lần đầu cần ghép đôi Bluetooth; các lần sau tai nghe kết nối lại với thiết bị đã ghép đôi."
+        },
+        {
+          "question": "Đặt hàng xong có phải thanh toán ngay không?",
+          "answer": "Bạn gửi yêu cầu trước. Shop liên hệ qua số điện thoại để xác nhận đúng mẫu, giá bán, phí giao hàng và phương án thanh toán trước khi gửi. Giá ghi minh họa cần được shop xác nhận lại."
+        },
+        {
+          "question": "Mẫu này có khử ồn và xuyên âm không?",
+          "answer": "Phiên bản này có ANC và chế độ xuyên âm. Bạn chuyển chế độ theo hướng dẫn sử dụng của phiên bản sản phẩm."
+        },
+        {
+          "question": "Làm sao biết mẫu nào phù hợp với mình?",
+          "answer": "Bạn cho shop biết dòng điện thoại và nhu cầu nghe nhạc, gọi điện hoặc khử ồn. Shop sẽ tư vấn phiên bản phù hợp trước khi xác nhận đơn."
+        },
+        {
+          "question": "Đơn hàng và phí giao hàng được xác nhận thế nào?",
+          "answer": "Sau khi bạn gửi yêu cầu đặt hàng, shop liên hệ qua số điện thoại để xác nhận sản phẩm, giá bán, phí giao hàng và thông tin nhận hàng."
+        },
+        {
+          "question": "Sản phẩm được hỗ trợ bảo hành ra sao?",
+          "answer": "Shop bảo hành 12 tháng, hỗ trợ 1 đổi 1 trong 6 tháng đối với lỗi sản xuất theo điều kiện bảo hành. Bạn liên hệ shop để được hướng dẫn kiểm tra và xử lý."
+        }
+      ]
+    },
+    "purchaseGuide": {
+      "fit": "Thích đeo nút tai, cần chuyển linh hoạt giữa khử ồn và nghe xung quanh.",
+      "reasons": [
+        {
+          "title": "Muốn tập trung vào bài nhạc",
+          "text": "Chọn chế độ ANC khi muốn giảm tiếng ồn xung quanh."
+        },
+        {
+          "title": "Vẫn nghe được khi cần trò chuyện",
+          "text": "Chuyển sang xuyên âm thay vì tháo tai nghe mỗi lần."
+        },
+        {
+          "title": "Thích kiểu đeo có nút silicone",
+          "text": "Thiết kế in-ear; nhắn shop để được tư vấn độ vừa tai."
+        }
+      ],
+      "consider": "Hiệu quả khử ồn phụ thuộc độ kín khi đeo và môi trường. Nếu không thích nút silicone, cân nhắc Air 4 ANC."
+    },
+    "originalPrice": 546000,
+    "videoUrl": ""
+  },
+  {
+    "id": "ap4-anc",
+    "name": "Air 4 ANC",
+    "image": "assets/products/ap4/product-air.webp",
+    "price": 289000,
+    "category": "THOÁNG NHẸ & KHỬ ỒN",
+    "kicker": "NHẸ NHÀNG MỖI NGÀY",
+    "shortName": "Air 4",
+    "edition": "ANC",
+    "tagline": "Không nút silicone. Có ANC và xuyên âm.",
+    "description": "Thích kiểu đeo không nút silicone nhưng vẫn muốn có ANC và xuyên âm.",
+    "tags": [
+      "Popup & xem pin",
+      "Mic đàm thoại"
+    ],
+    "storyTitle": "Nhẹ trong tai.<br>Đầy cảm hứng.",
+    "storyDescription": "Một lựa chọn gọn nhẹ cho nhịp sống hằng ngày, với những tính năng kết nối quen thuộc và dễ sử dụng.",
+    "features": [
+      [
+        "bluetooth",
+        "Popup kết nối & xem pin",
+        "Mở hộp gần điện thoại tương thích để hiển thị popup. Xem mức pin tai nghe và hộp theo phiên bản được hỗ trợ."
+      ],
+      [
+        "sound",
+        "Mic đàm thoại",
+        "Gọi điện khi đang đeo tai nghe. Nhắn shop để xem video thử mic với nhu cầu sử dụng của bạn."
+      ],
+      [
+        "sound",
+        "Hai chế độ nghe",
+        "Chuyển đổi giữa ANC và xuyên âm theo nhu cầu sử dụng."
+      ]
+    ],
+    "specs": [
+      [
+        "Kiểu tai nghe",
+        "Không dây · Thiết kế mở"
+      ],
+      [
+        "Khử ồn / Xuyên âm",
+        "Có ANC và chế độ xuyên âm"
+      ],
+      [
+        "Kết nối",
+        "Bluetooth 5.3"
+      ],
+      [
+        "Thời lượng pin",
+        "Shop xác nhận theo lô và chế độ sử dụng"
+      ],
+      [
+        "Micro đàm thoại",
+        "Nhắn shop để xem video thử mic"
+      ],
+      [
+        "Tiện ích",
+        "Popup, đổi tên"
+      ],
+      [
+        "Kháng nước",
+        "IPX4 · Không dùng khi bơi hoặc ngâm nước"
+      ],
+      [
+        "Bảo hành",
+        "12 tháng"
+      ]
+    ],
+    "motion": {
+      "model": "ap4",
+      "atlas": "assets/products/ap4/motion-air.webp",
+      "frontCut": 43
+    },
+    "media": {
+      "product": "assets/products/ap4/product-air.webp",
+      "lifestyle": "assets/products/ap4/lifestyle-1536.webp",
+      "gallery": [
+        {
+          "src": "assets/products/ap4/lifestyle-1536.webp",
+          "alt": "Air 4 ANC trong không gian sử dụng hằng ngày"
+        },
+        {
+          "src": "assets/products/ap4/product-air.webp",
+          "alt": "Thiết kế tai nghe và hộp sạc Air 4 ANC"
+        }
+      ]
+    },
+    "details": {
+      "eyebrow": "THIẾT KẾ CHO NHỊP SỐNG CỦA BẠN",
+      "headline": [
+        "Thoáng nhẹ khi đeo.",
+        "Đầy cảm hứng khi nghe."
+      ],
+      "intro": "Thiết kế tai nghe mở gọn gàng, kết hợp ANC và xuyên âm cho những khoảng nghe nhạc mỗi ngày.",
+      "highlights": [
+        {
+          "value": "Popup",
+          "label": "Kết nối trên máy tương thích"
+        },
+        {
+          "value": "Mức pin",
+          "label": "Kiểm tra ngay trên điện thoại"
+        },
+        {
+          "value": "Mic",
+          "label": "Hỗ trợ đàm thoại"
+        }
+      ],
+      "designTitle": [
+        "Từng đường nét.",
+        "Thêm một chút mê."
+      ],
+      "designText": "Một thiết kế gọn gàng để cất vào túi, mang theo đến góc làm việc hoặc những khoảng nghỉ trong ngày. Shop hướng dẫn để bạn bắt đầu sử dụng dễ dàng.",
+      "connectionTitle": [
+        "Kết nối một lần.",
+        "Bật nhạc mỗi ngày."
+      ],
+      "connectionSteps": [
+        {
+          "title": "Mở hộp tai nghe",
+          "text": "Đảm bảo tai nghe còn pin và sẵn sàng ghép đôi."
+        },
+        {
+          "title": "Mở Bluetooth trên điện thoại",
+          "text": "Chọn tên tai nghe trong danh sách thiết bị để kết nối."
+        },
+        {
+          "title": "Chọn bài nhạc yêu thích",
+          "text": "Làm quen thao tác điều khiển theo video hướng dẫn của shop."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Điện thoại của mình có hiện popup và mức pin không?",
+          "answer": "Popup và cách hiển thị pin phụ thuộc điện thoại, hệ điều hành và phiên bản tai nghe. Nhắn shop tên máy trước khi mua để xác nhận cách kết nối và xem pin phù hợp. Lần đầu cần ghép đôi Bluetooth; các lần sau tai nghe kết nối lại với thiết bị đã ghép đôi."
+        },
+        {
+          "question": "Đặt hàng xong có phải thanh toán ngay không?",
+          "answer": "Bạn gửi yêu cầu trước. Shop liên hệ qua số điện thoại để xác nhận đúng mẫu, giá bán, phí giao hàng và phương án thanh toán trước khi gửi. Giá ghi minh họa cần được shop xác nhận lại."
+        },
+        {
+          "question": "Mẫu này có khử ồn và xuyên âm không?",
+          "answer": "Phiên bản này có ANC và chế độ xuyên âm. Bạn chuyển chế độ theo hướng dẫn sử dụng của phiên bản sản phẩm."
+        },
+        {
+          "question": "Làm sao biết mẫu nào phù hợp với mình?",
+          "answer": "Bạn cho shop biết dòng điện thoại và nhu cầu nghe nhạc, gọi điện hoặc khử ồn. Shop sẽ tư vấn phiên bản phù hợp trước khi xác nhận đơn."
+        },
+        {
+          "question": "Đơn hàng và phí giao hàng được xác nhận thế nào?",
+          "answer": "Sau khi bạn gửi yêu cầu đặt hàng, shop liên hệ qua số điện thoại để xác nhận sản phẩm, giá bán, phí giao hàng và thông tin nhận hàng."
+        },
+        {
+          "question": "Sản phẩm được hỗ trợ bảo hành ra sao?",
+          "answer": "Shop bảo hành 12 tháng, hỗ trợ 1 đổi 1 trong 6 tháng đối với lỗi sản xuất theo điều kiện bảo hành. Bạn liên hệ shop để được hướng dẫn kiểm tra và xử lý."
+        }
+      ]
+    },
+    "purchaseGuide": {
+      "fit": "Thích kiểu đeo không nút silicone nhưng vẫn muốn có ANC và xuyên âm.",
+      "reasons": [
+        {
+          "title": "Không thích nút silicone",
+          "text": "Thiết kế mở để bạn có thêm lựa chọn về kiểu đeo."
+        },
+        {
+          "title": "Muốn đổi chế độ nghe",
+          "text": "Có ANC và xuyên âm để chọn theo hoàn cảnh."
+        },
+        {
+          "title": "Cần kết nối quen thuộc",
+          "text": "Bluetooth 5.3, popup và khả năng đổi tên tai nghe."
+        }
+      ],
+      "consider": "Thiết kế mở không tạo độ kín như in-ear. Mức khử ồn phụ thuộc môi trường và cách đeo."
+    },
+    "originalPrice": 556000,
+    "videoUrl": ""
+  },
+  {
+    "id": "ap3",
+    "name": "Air 3",
+    "image": "assets/products/ap3/product-air.webp",
+    "price": 213000,
+    "category": "GỌN GÀNG & THÔNG MINH",
+    "kicker": "BẬT NHẠC. BẬT CẢM HỨNG.",
+    "shortName": "Air 3",
+    "edition": "",
+    "tagline": "Cảm ứng tiện lợi. Tháo tai, tạm dừng nhạc.",
+    "description": "Muốn tai nghe không nút silicone, có cảm ứng và tự tạm dừng nhạc khi tháo tai.",
+    "tags": [
+      "Popup & xem pin",
+      "Mic đàm thoại"
+    ],
+    "storyTitle": "Tháo tai nghe.<br>Bắt nhịp cuộc sống.",
+    "storyDescription": "Những tiện ích nhỏ giúp việc nghe nhạc và sử dụng tai nghe trở nên tự nhiên hơn mỗi ngày.",
+    "features": [
+      [
+        "bluetooth",
+        "Popup kết nối & xem pin",
+        "Mở hộp gần điện thoại tương thích để hiển thị popup. Xem mức pin tai nghe và hộp theo phiên bản được hỗ trợ."
+      ],
+      [
+        "sound",
+        "Mic đàm thoại",
+        "Gọi điện khi đang đeo tai nghe. Nhắn shop để xem video thử mic với nhu cầu sử dụng của bạn."
+      ],
+      [
+        "touch",
+        "Tự dừng khi tháo tai",
+        "Cảm biến phát hiện thao tác tháo tai và tạm dừng nhạc. Có thể tắt tính năng trong cài đặt phù hợp."
+      ]
+    ],
+    "specs": [
+      [
+        "Kiểu tai nghe",
+        "Không dây · Thiết kế mở"
+      ],
+      [
+        "Kết nối",
+        "Bluetooth 5.3"
+      ],
+      [
+        "Điều khiển",
+        "Cảm ứng trên tai nghe"
+      ],
+      [
+        "Thời lượng pin",
+        "Shop xác nhận theo lô và chế độ sử dụng"
+      ],
+      [
+        "Cảm biến",
+        "Tự dừng nhạc khi tháo tai"
+      ],
+      [
+        "Đàm thoại",
+        "Micro hỗ trợ ENC"
+      ],
+      [
+        "Tiện ích",
+        "Popup, đổi tên"
+      ],
+      [
+        "Bảo hành",
+        "12 tháng"
+      ]
+    ],
+    "motion": {
+      "model": "ap3",
+      "atlas": "assets/products/ap3/motion-air.webp",
+      "frontCut": 47
+    },
+    "media": {
+      "product": "assets/products/ap3/product-air.webp",
+      "lifestyle": "assets/products/ap3/lifestyle-1536.webp",
+      "gallery": [
+        {
+          "src": "assets/products/ap3/lifestyle-1536.webp",
+          "alt": "Air 3 trong không gian sử dụng hằng ngày"
+        },
+        {
+          "src": "assets/products/ap3/product-air.webp",
+          "alt": "Thiết kế tai nghe và hộp sạc Air 3"
+        }
+      ]
+    },
+    "details": {
+      "eyebrow": "THIẾT KẾ CHO NHỊP SỐNG CỦA BẠN",
+      "headline": [
+        "Chạm để kết nối.",
+        "Tháo tai để trò chuyện."
+      ],
+      "intro": "Kiểu dáng gọn gàng cùng cảm ứng tiện lợi. Tự dừng nhạc khi tháo tai để những cuộc trò chuyện dễ dàng hơn.",
+      "highlights": [
+        {
+          "value": "Popup",
+          "label": "Kết nối trên máy tương thích"
+        },
+        {
+          "value": "Mức pin",
+          "label": "Kiểm tra ngay trên điện thoại"
+        },
+        {
+          "value": "Mic",
+          "label": "Hỗ trợ đàm thoại"
+        }
+      ],
+      "designTitle": [
+        "Từng đường nét.",
+        "Thêm một chút mê."
+      ],
+      "designText": "Một thiết kế gọn gàng để cất vào túi, mang theo đến góc làm việc hoặc những khoảng nghỉ trong ngày. Shop hướng dẫn để bạn bắt đầu sử dụng dễ dàng.",
+      "connectionTitle": [
+        "Kết nối một lần.",
+        "Bật nhạc mỗi ngày."
+      ],
+      "connectionSteps": [
+        {
+          "title": "Mở hộp tai nghe",
+          "text": "Đảm bảo tai nghe còn pin và sẵn sàng ghép đôi."
+        },
+        {
+          "title": "Mở Bluetooth trên điện thoại",
+          "text": "Chọn tên tai nghe trong danh sách thiết bị để kết nối."
+        },
+        {
+          "title": "Chọn bài nhạc yêu thích",
+          "text": "Làm quen thao tác điều khiển theo video hướng dẫn của shop."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Điện thoại của mình có hiện popup và mức pin không?",
+          "answer": "Popup và cách hiển thị pin phụ thuộc điện thoại, hệ điều hành và phiên bản tai nghe. Nhắn shop tên máy trước khi mua để xác nhận cách kết nối và xem pin phù hợp. Lần đầu cần ghép đôi Bluetooth; các lần sau tai nghe kết nối lại với thiết bị đã ghép đôi."
+        },
+        {
+          "question": "Đặt hàng xong có phải thanh toán ngay không?",
+          "answer": "Bạn gửi yêu cầu trước. Shop liên hệ qua số điện thoại để xác nhận đúng mẫu, giá bán, phí giao hàng và phương án thanh toán trước khi gửi. Giá ghi minh họa cần được shop xác nhận lại."
+        },
+        {
+          "question": "Vì sao tháo tai nghe thì nhạc tạm dừng?",
+          "answer": "Air 3 có cảm biến phát hiện tháo tai để tạm dừng nhạc. Shop sẽ hướng dẫn cài đặt theo điện thoại và phiên bản bạn đang dùng."
+        },
+        {
+          "question": "Làm sao biết mẫu nào phù hợp với mình?",
+          "answer": "Bạn cho shop biết dòng điện thoại và nhu cầu nghe nhạc, gọi điện hoặc khử ồn. Shop sẽ tư vấn phiên bản phù hợp trước khi xác nhận đơn."
+        },
+        {
+          "question": "Đơn hàng và phí giao hàng được xác nhận thế nào?",
+          "answer": "Sau khi bạn gửi yêu cầu đặt hàng, shop liên hệ qua số điện thoại để xác nhận sản phẩm, giá bán, phí giao hàng và thông tin nhận hàng."
+        },
+        {
+          "question": "Sản phẩm được hỗ trợ bảo hành ra sao?",
+          "answer": "Shop bảo hành 12 tháng, hỗ trợ 1 đổi 1 trong 6 tháng đối với lỗi sản xuất theo điều kiện bảo hành. Bạn liên hệ shop để được hướng dẫn kiểm tra và xử lý."
+        }
+      ]
+    },
+    "purchaseGuide": {
+      "fit": "Muốn tai nghe không nút silicone, có cảm ứng và tự tạm dừng nhạc khi tháo tai.",
+      "reasons": [
+        {
+          "title": "Hay tháo tai để trò chuyện",
+          "text": "Cảm biến hỗ trợ tạm dừng nhạc khi tháo tai."
+        },
+        {
+          "title": "Thích thao tác ngay trên tai",
+          "text": "Cảm ứng giúp điều khiển thuận tiện hơn."
+        },
+        {
+          "title": "Dùng điện thoại mỗi ngày",
+          "text": "Bluetooth 5.3, popup và đổi tên tai nghe."
+        }
+      ],
+      "consider": "Mẫu này không có ANC. Nếu ưu tiên khử ồn chủ động, hãy hỏi shop về hai mẫu ANC."
+    },
+    "originalPrice": 395000,
+    "videoUrl": ""
+  },
+  {
+    "id": "ap2",
+    "name": "Air 2",
+    "image": "assets/products/ap2/product-air.webp",
+    "price": 188000,
+    "category": "QUEN THUỘC & DỄ DÙNG",
+    "kicker": "ĐƠN GIẢN LÀ VỪA ĐỦ",
+    "shortName": "Air 2",
+    "edition": "",
+    "tagline": "Kiểu đeo quen thuộc. Có shop hướng dẫn.",
+    "description": "Ưu tiên kiểu tai nghe quen thuộc, không nút silicone và được shop hướng dẫn sử dụng.",
+    "tags": [
+      "Popup & xem pin",
+      "Mic đàm thoại"
+    ],
+    "storyTitle": "Mở hộp.<br>Thêm niềm vui.",
+    "storyDescription": "Từ việc ghép đôi đầu tiên đến những thao tác sử dụng thường ngày, shop luôn có hướng dẫn để bạn dễ làm theo.",
+    "features": [
+      [
+        "bluetooth",
+        "Popup kết nối & xem pin",
+        "Mở hộp gần điện thoại tương thích để hiển thị popup. Xem mức pin tai nghe và hộp theo phiên bản được hỗ trợ."
+      ],
+      [
+        "sound",
+        "Mic đàm thoại",
+        "Gọi điện khi đang đeo tai nghe. Nhắn shop để xem video thử mic với nhu cầu sử dụng của bạn."
+      ],
+      [
+        "sound",
+        "Thiết kế quen thuộc",
+        "Tai nghe không dây với kiểu dáng thanh mảnh, gọn gàng để mang theo."
+      ]
+    ],
+    "specs": [
+      [
+        "Kiểu tai nghe",
+        "Tai nghe Bluetooth không dây"
+      ],
+      [
+        "Thiết kế",
+        "Dạng mở · Thân dài"
+      ],
+      [
+        "Hướng dẫn",
+        "Video kết nối và sử dụng"
+      ],
+      [
+        "Thời lượng pin",
+        "Shop xác nhận theo lô và chế độ sử dụng"
+      ],
+      [
+        "Micro đàm thoại",
+        "Nhắn shop để xem video thử mic"
+      ],
+      [
+        "Hỗ trợ",
+        "Tư vấn kỹ thuật 1:1"
+      ],
+      [
+        "Bảo hành",
+        "12 tháng"
+      ],
+      [
+        "Đổi mới",
+        "1 đổi 1 trong 6 tháng với lỗi sản xuất theo điều kiện bảo hành"
+      ]
+    ],
+    "motion": {
+      "model": "ap2",
+      "atlas": "assets/products/ap2/motion-air.webp",
+      "frontCut": 35
+    },
+    "media": {
+      "product": "assets/products/ap2/product-air.webp",
+      "lifestyle": "assets/products/ap2/lifestyle-1536.webp",
+      "gallery": [
+        {
+          "src": "assets/products/ap2/lifestyle-1536.webp",
+          "alt": "Air 2 trong không gian sử dụng hằng ngày"
+        },
+        {
+          "src": "assets/products/ap2/product-air.webp",
+          "alt": "Thiết kế tai nghe và hộp sạc Air 2"
+        }
+      ]
+    },
+    "details": {
+      "eyebrow": "THIẾT KẾ CHO NHỊP SỐNG CỦA BẠN",
+      "headline": [
+        "Quen thuộc từ dáng vẻ.",
+        "Dễ gần trong trải nghiệm."
+      ],
+      "intro": "Thiết kế quen thuộc, dễ sử dụng cho những nhu cầu nghe nhạc và gọi điện hằng ngày. Shop hướng dẫn kết nối và sử dụng từ đầu.",
+      "highlights": [
+        {
+          "value": "Popup",
+          "label": "Kết nối trên máy tương thích"
+        },
+        {
+          "value": "Mức pin",
+          "label": "Kiểm tra ngay trên điện thoại"
+        },
+        {
+          "value": "Mic",
+          "label": "Hỗ trợ đàm thoại"
+        }
+      ],
+      "designTitle": [
+        "Từng đường nét.",
+        "Thêm một chút mê."
+      ],
+      "designText": "Một thiết kế gọn gàng để cất vào túi, mang theo đến góc làm việc hoặc những khoảng nghỉ trong ngày. Shop hướng dẫn để bạn bắt đầu sử dụng dễ dàng.",
+      "connectionTitle": [
+        "Kết nối một lần.",
+        "Bật nhạc mỗi ngày."
+      ],
+      "connectionSteps": [
+        {
+          "title": "Mở hộp tai nghe",
+          "text": "Đảm bảo tai nghe còn pin và sẵn sàng ghép đôi."
+        },
+        {
+          "title": "Mở Bluetooth trên điện thoại",
+          "text": "Chọn tên tai nghe trong danh sách thiết bị để kết nối."
+        },
+        {
+          "title": "Chọn bài nhạc yêu thích",
+          "text": "Làm quen thao tác điều khiển theo video hướng dẫn của shop."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Điện thoại của mình có hiện popup và mức pin không?",
+          "answer": "Popup và cách hiển thị pin phụ thuộc điện thoại, hệ điều hành và phiên bản tai nghe. Nhắn shop tên máy trước khi mua để xác nhận cách kết nối và xem pin phù hợp. Lần đầu cần ghép đôi Bluetooth; các lần sau tai nghe kết nối lại với thiết bị đã ghép đôi."
+        },
+        {
+          "question": "Đặt hàng xong có phải thanh toán ngay không?",
+          "answer": "Bạn gửi yêu cầu trước. Shop liên hệ qua số điện thoại để xác nhận đúng mẫu, giá bán, phí giao hàng và phương án thanh toán trước khi gửi. Giá ghi minh họa cần được shop xác nhận lại."
+        },
+        {
+          "question": "Làm sao biết mẫu nào phù hợp với mình?",
+          "answer": "Bạn cho shop biết dòng điện thoại và nhu cầu nghe nhạc, gọi điện hoặc khử ồn. Shop sẽ tư vấn phiên bản phù hợp trước khi xác nhận đơn."
+        },
+        {
+          "question": "Đơn hàng và phí giao hàng được xác nhận thế nào?",
+          "answer": "Sau khi bạn gửi yêu cầu đặt hàng, shop liên hệ qua số điện thoại để xác nhận sản phẩm, giá bán, phí giao hàng và thông tin nhận hàng."
+        },
+        {
+          "question": "Sản phẩm được hỗ trợ bảo hành ra sao?",
+          "answer": "Shop bảo hành 12 tháng, hỗ trợ 1 đổi 1 trong 6 tháng đối với lỗi sản xuất theo điều kiện bảo hành. Bạn liên hệ shop để được hướng dẫn kiểm tra và xử lý."
+        }
+      ]
+    },
+    "purchaseGuide": {
+      "fit": "Ưu tiên kiểu tai nghe quen thuộc, không nút silicone và được shop hướng dẫn sử dụng.",
+      "reasons": [
+        {
+          "title": "Thích kiểu dáng quen thuộc",
+          "text": "Thiết kế mở, không có nút silicone."
+        },
+        {
+          "title": "Muốn được hướng dẫn rõ ràng",
+          "text": "Có video kết nối và hỗ trợ sử dụng 1:1."
+        },
+        {
+          "title": "Cần yên tâm sau khi mua",
+          "text": "Bảo hành 12 tháng theo điều kiện của shop."
+        }
+      ],
+      "consider": "Mẫu này không có ANC. Nhắn shop xác nhận thời lượng pin và chức năng theo lô đang bán."
+    },
+    "originalPrice": 355000,
+    "videoUrl": ""
+  },
+  {
+    "id": "pro2",
+    "name": "Pro Gen 2",
+    "image": "assets/products/pro2/product.webp",
+    "price": 216000,
+    "category": "PHIÊN BẢN TIÊU CHUẨN",
+    "kicker": "TRỌN VẸN TỪNG GIAI ĐIỆU",
+    "shortName": "Pro Gen 2",
+    "edition": "",
+    "tagline": "Điều khiển âm lượng ngay trên tai.",
+    "description": "Thích đeo nút silicone, cần điều khiển âm lượng trên tai và không cần ANC.",
+    "tags": [
+      "Popup & xem pin",
+      "Mic đàm thoại"
+    ],
+    "storyTitle": "Bài nhạc yêu thích.<br>Luôn ở thật gần.",
+    "storyDescription": "Tập trung vào những điều bạn dùng mỗi ngày: kết nối, nghe nhạc, gọi điện và điều khiển ngay trên tai nghe.",
+    "features": [
+      [
+        "bluetooth",
+        "Popup kết nối & xem pin",
+        "Mở hộp gần điện thoại tương thích để hiển thị popup. Xem mức pin tai nghe và hộp theo phiên bản được hỗ trợ."
+      ],
+      [
+        "sound",
+        "Mic đàm thoại",
+        "Gọi điện khi đang đeo tai nghe. Nhắn shop để xem video thử mic với nhu cầu sử dụng của bạn."
+      ],
+      [
+        "battery",
+        "Nghe nhạc 4–5 giờ",
+        "Hộp sạc hỗ trợ sạc lại khoảng 2–3 lần. Thời lượng thực tế tùy âm lượng và cách sử dụng."
+      ]
+    ],
+    "specs": [
+      [
+        "Kiểu tai nghe",
+        "Không dây · In-ear"
+      ],
+      [
+        "Khử ồn / Xuyên âm",
+        "Không có ANC và xuyên âm"
+      ],
+      [
+        "Kết nối",
+        "Bluetooth 5.3"
+      ],
+      [
+        "Thời gian sử dụng",
+        "Khoảng 4–5 giờ mỗi lần sạc"
+      ],
+      [
+        "Micro đàm thoại",
+        "Nhắn shop để xem video thử mic"
+      ],
+      [
+        "Hộp sạc",
+        "Sạc lại khoảng 2–3 lần"
+      ],
+      [
+        "Kháng nước",
+        "IPX4 · Không dùng khi bơi hoặc ngâm nước"
+      ],
+      [
+        "Điều khiển âm lượng",
+        "3 chạm trên tai nghe"
+      ],
+      [
+        "Bảo hành",
+        "12 tháng"
+      ]
+    ],
+    "motion": {
+      "model": "pro2",
+      "atlas": "assets/products/pro2/motion.webp",
+      "frontCut": 46
+    },
+    "media": {
+      "product": "assets/products/pro2/product.webp",
+      "lifestyle": "assets/products/pro2/lifestyle-1536.webp",
+      "gallery": [
+        {
+          "src": "assets/products/pro2/lifestyle-1536.webp",
+          "alt": "Pro Gen 2 trong không gian sử dụng hằng ngày"
+        },
+        {
+          "src": "assets/products/pro2/product.webp",
+          "alt": "Thiết kế tai nghe và hộp sạc Pro Gen 2"
+        }
+      ]
+    },
+    "details": {
+      "eyebrow": "THIẾT KẾ CHO NHỊP SỐNG CỦA BẠN",
+      "headline": [
+        "Nhỏ gọn trong tai.",
+        "Giai điệu trong ngày."
+      ],
+      "intro": "Âm thanh đa chiều, kết nối nhanh cùng thiết kế in-ear gọn gàng. Lựa chọn tiêu chuẩn cho nhu cầu nghe nhạc mỗi ngày.",
+      "highlights": [
+        {
+          "value": "Popup",
+          "label": "Kết nối trên máy tương thích"
+        },
+        {
+          "value": "Mức pin",
+          "label": "Kiểm tra ngay trên điện thoại"
+        },
+        {
+          "value": "Mic",
+          "label": "Hỗ trợ đàm thoại"
+        }
+      ],
+      "designTitle": [
+        "Từng đường nét.",
+        "Thêm một chút mê."
+      ],
+      "designText": "Một thiết kế gọn gàng để cất vào túi, mang theo đến góc làm việc hoặc những khoảng nghỉ trong ngày. Shop hướng dẫn để bạn bắt đầu sử dụng dễ dàng.",
+      "connectionTitle": [
+        "Kết nối một lần.",
+        "Bật nhạc mỗi ngày."
+      ],
+      "connectionSteps": [
+        {
+          "title": "Mở hộp tai nghe",
+          "text": "Đảm bảo tai nghe còn pin và sẵn sàng ghép đôi."
+        },
+        {
+          "title": "Mở Bluetooth trên điện thoại",
+          "text": "Chọn tên tai nghe trong danh sách thiết bị để kết nối."
+        },
+        {
+          "title": "Chọn bài nhạc yêu thích",
+          "text": "Làm quen thao tác điều khiển theo video hướng dẫn của shop."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Điện thoại của mình có hiện popup và mức pin không?",
+          "answer": "Popup và cách hiển thị pin phụ thuộc điện thoại, hệ điều hành và phiên bản tai nghe. Nhắn shop tên máy trước khi mua để xác nhận cách kết nối và xem pin phù hợp. Lần đầu cần ghép đôi Bluetooth; các lần sau tai nghe kết nối lại với thiết bị đã ghép đôi."
+        },
+        {
+          "question": "Đặt hàng xong có phải thanh toán ngay không?",
+          "answer": "Bạn gửi yêu cầu trước. Shop liên hệ qua số điện thoại để xác nhận đúng mẫu, giá bán, phí giao hàng và phương án thanh toán trước khi gửi. Giá ghi minh họa cần được shop xác nhận lại."
+        },
+        {
+          "question": "Bản tiêu chuẩn có ANC không?",
+          "answer": "Pro Gen 2 tiêu chuẩn không có ANC hoặc xuyên âm. Bạn có thể chọn Pro Gen 2 ANC nếu cần hai tính năng này."
+        },
+        {
+          "question": "Làm sao biết mẫu nào phù hợp với mình?",
+          "answer": "Bạn cho shop biết dòng điện thoại và nhu cầu nghe nhạc, gọi điện hoặc khử ồn. Shop sẽ tư vấn phiên bản phù hợp trước khi xác nhận đơn."
+        },
+        {
+          "question": "Đơn hàng và phí giao hàng được xác nhận thế nào?",
+          "answer": "Sau khi bạn gửi yêu cầu đặt hàng, shop liên hệ qua số điện thoại để xác nhận sản phẩm, giá bán, phí giao hàng và thông tin nhận hàng."
+        },
+        {
+          "question": "Sản phẩm được hỗ trợ bảo hành ra sao?",
+          "answer": "Shop bảo hành 12 tháng, hỗ trợ 1 đổi 1 trong 6 tháng đối với lỗi sản xuất theo điều kiện bảo hành. Bạn liên hệ shop để được hướng dẫn kiểm tra và xử lý."
+        }
+      ]
+    },
+    "purchaseGuide": {
+      "fit": "Thích đeo nút silicone, cần điều khiển âm lượng trên tai và không cần ANC.",
+      "reasons": [
+        {
+          "title": "Muốn đổi âm lượng tiện hơn",
+          "text": "Hỗ trợ thao tác 3 chạm để điều chỉnh âm lượng."
+        },
+        {
+          "title": "Cần biết thời gian sử dụng",
+          "text": "Khoảng 4–5 giờ mỗi lần sạc theo thông tin mẫu đang bán."
+        },
+        {
+          "title": "Thích kiểu đeo in-ear",
+          "text": "Thiết kế có nút silicone; shop hỗ trợ chọn cách đeo."
+        }
+      ],
+      "consider": "Đây là bản thường, không có ANC hoặc xuyên âm. Pin thực tế thay đổi theo âm lượng và cách sử dụng."
+    },
+    "originalPrice": 400000,
+    "videoUrl": ""
+  }
+]
