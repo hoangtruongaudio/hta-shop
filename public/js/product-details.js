@@ -9,6 +9,12 @@
     function render(product) {
       root.querySelectorAll('audio,video').forEach(media=>media.pause());
       const d = product.details, fragment = document.createDocumentFragment();
+      if(product.custom){
+        const block=node('section','pd-real-media');block.append(small('CHI TIẾT SẢN PHẨM'),title([product.name]),image(product.realPhoto||product.media.product,product.name),node('p','custom-description',product.description));
+        const frame=node('section','pd-real-media');frame.append(title(['Video sản phẩm.']));
+        if(product.videoUrl){const v=node('video','pd-product-video');v.src=product.videoUrl;v.controls=true;v.preload='none';v.setAttribute('playsinline','');frame.append(v);}else{frame.append(node('div','pd-video-placeholder','Video sản phẩm · Chưa có video'));}
+        root.replaceChildren(block,frame);faqRoot.replaceChildren();return;
+      }
       const guide = product.purchaseGuide;
       if (guide) {
         const decision = node('section', 'purchase-guide');

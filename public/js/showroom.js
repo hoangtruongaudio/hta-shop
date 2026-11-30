@@ -25,6 +25,10 @@
   const modelKind = (product) => product.motion?.model || (product.id.startsWith('pro2') ? 'pro2' : product.id.startsWith('ap4') ? 'ap4' : product.id);
   const textureKey = (product) => new URL(product.motion?.atlas || `assets/products/${modelKind(product)}/motion.webp`, document.baseURI).href;
   function createRig(product, target = document.createElement('div')) {
+    if(product.motion?.type==='static'||product.realPhoto){
+      target.className='earphone-rig rig-static';target.dataset.pose='docked';target.dataset.kind='static';target.setAttribute('role','img');target.setAttribute('aria-label',product.name);
+      const img=document.createElement('img');img.src=product.realPhoto||product.media.product;img.alt='';img.draggable=false;target.replaceChildren(img);return target;
+    }
     const kind = modelKind(product), atlas = textureKey(product);
     target.className = `earphone-rig rig-${kind}`;
     target.dataset.pose = 'docked'; target.dataset.kind = kind;
@@ -221,10 +225,14 @@
   function setRigPose(rig, lifted, idle = true) {
     rig.dataset.pose = lifted ? 'lifted' : 'docked';
     rig.classList.toggle('is-idle', lifted && idle && motionEnabled);
+    if(rig.dataset.kind==='static')return;
     rig.setAttribute('aria-label', lifted ? `Hai tai nghe ${data[activeIndex]?.name || ''} nhấc lên khỏi hộp sạc` : 'Hai tai nghe nằm trong hộp sạc');
   }
   function animateRig(rig, lifted, { delay = 0, duration = 1400 } = {}) {
     rig.classList.remove('is-idle');
+    if(rig.dataset.kind==='static'){
+      rig.dataset.pose=lifted?'lifted':'docked';return [playScene(rig.querySelector('img'),lifted?[{transform:'scale(.9) rotate(-3deg)'},{transform:'scale(1.06) rotate(3deg)'},{transform:'scale(1) rotate(0deg)'}]:[{transform:'scale(1)'},{transform:'scale(.96)'}],{duration:650,delay,easing:settleEase})];
+    }
     const selectors = ['.rig-parts', '.rig-turntable', '.rig-bud-left', '.rig-bud-right', '.rig-inner-shadow', '.rig-ground-shadow'];
     const parts = selectors.map((selector) => rig.querySelector(selector));
     const origins = parts.map((element) => ({ transform: getComputedStyle(element).transform, opacity: getComputedStyle(element).opacity }));
