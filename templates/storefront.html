@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <meta name="description" content="Khám phá bộ sưu tập tai nghe HOÀNG TRƯỜNG AUDIO trong không gian trưng bày tương tác. Chạm để xem sản phẩm, cuộn để khám phá từng chi tiết.">
+  <title>HOÀNG TRƯỜNG AUDIO — Không gian âm thanh của bạn</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/assets/products/pro2/motion.webp">
+  <link rel="stylesheet" href="/css/base.css?v=15">
+  <link rel="stylesheet" href="/css/motion.css?v=15">
+  <link rel="stylesheet" href="/css/product-details.css?v=15">
+  <link rel="stylesheet" href="/css/shop.css?v=5">
+  <link rel="stylesheet" href="/css/upgrade.css?v=15">
+  <link rel="stylesheet" href="/css/product-mobile.css?v=15">
+  <link rel="preload" href="/assets/fonts/noto-sans-vietnamese-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/enhancements.js?v=15" defer></script>
+  <script src="/js/showroom.js?v=15" defer></script>
+  <script src="/js/product-details.js?v=15" defer></script>
+  <script src="/js/shop.js?v=15" defer></script>
+  <link rel="stylesheet" href="/css/pricing.css?v=15">
+  <script src="/js/pricing.js?v=15" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#showroom">Đến bộ sưu tập</a>
+  <header class="site-header">
+    <a class="brand" href="#showroom" aria-label="Hoàng Trường Audio — Trang chủ" data-home>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 20v-5a9 9 0 0 1 18 0v5M7 17H5v9h5V16H7m18 1h2v9h-5V16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="brand-type">HOÀNG TRƯỜNG<span>A U D I O</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a class="nav-active" href="#showroom" data-home>Bộ sưu tập</a>
+      <a href="#care" data-home>Cam kết</a>
+      <a href="/tra-cuu">Tra cứu đơn</a><button type="button" data-contact>Hỗ trợ</button>
+    </nav>
+    <div class="header-actions"><button class="header-contact" type="button" data-contact aria-label="Tư vấn cùng shop"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.3 3.5H5.8a2.3 2.3 0 0 0-2.3 2.6 18 18 0 0 0 14.4 14.4 2.3 2.3 0 0 0 2.6-2.3v-2.5l-4.4-1.9-1.6 2a13 13 0 0 1-6.3-6.3l2-1.6-1.9-4.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Tư vấn cùng shop</span></button><button class="cart-toggle" type="button" id="cart-toggle" aria-label="Mở giỏ hàng"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8ZM8 9V6a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="cart-count">0</span></button></div>
+  </header>
+
+  <main id="home-content">
+    <!-- SERVER_PRODUCT -->
+    <section class="showroom" id="showroom" aria-labelledby="showroom-title">
+      <div class="hero-intro">
+        <p class="eyebrow"><span></span> KHÔNG GIAN TRƯNG BÀY TƯƠNG TÁC</p>
+        <h1 id="showroom-title">Âm thanh hay.<br><em>Chạm là mê.</em></h1>
+        <p class="hero-description">Một vòng khám phá. Một chiếc tai nghe dành cho bạn.</p>
+      </div>
+      <div class="stage" id="stage" aria-label="Vòng trưng bày 5 mẫu tai nghe. Kéo ngang để xoay, bấm sản phẩm để xem chi tiết.">
+        <div class="stage-word" aria-hidden="true">AUDIO</div>
+        <div class="orbit" aria-hidden="true"><div></div></div>
+        <div id="products" class="products"></div>
+
+      </div>
+      <div class="showroom-bottom">
+        <div class="drag-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12V6a1.5 1.5 0 0 1 3 0v5-1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L5.5 15a1.8 1.8 0 0 1 2.8-2.2L10 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kéo ngang để xoay</span></div>
+        <div class="front-info"><div><span class="front-kicker" id="front-kicker">KHỬ ỒN CHỦ ĐỘNG</span><h2 id="front-name">Pro Gen 2 ANC</h2></div><button class="discover-button" type="button" id="discover">Khám phá sản phẩm <span aria-hidden="true">+</span></button></div>
+        <div class="carousel-controls" aria-label="Điều khiển bộ sưu tập">
+          <button id="previous" type="button" class="word-control" aria-label="Sản phẩm trước">Trước</button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+          <button id="next" type="button" class="word-control" aria-label="Sản phẩm tiếp theo">Tiếp</button>
+          <span class="control-divider" aria-hidden="true"></span>
+          <button id="pause" class="pause-button" type="button" aria-label="Tạm dừng vòng trưng bày" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5v10m6-10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+      <a class="home-scroll-hint" href="#care"><span class="mouse-icon" aria-hidden="true"><i></i></span>Cuộn xuống, khám phá thêm</a>
+      <div class="home-edge" aria-hidden="true">Nghe hay. An tâm mỗi ngày.</div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="care-section section-wrap" id="care" aria-labelledby="care-title">
+      <div class="care-intro"><p class="eyebrow">HOÀNG TRƯỜNG AUDIO</p><h2 id="care-title">Chiếc tai nghe nhỏ.<br><span>Sự an tâm dài lâu.</span></h2><p>Từ lúc chọn mua đến khi sử dụng, shop luôn sẵn sàng đồng hành cùng bạn.</p><button class="dark-button" type="button" data-contact>Nhờ shop tư vấn</button></div>
+      <div class="care-list">
+        <article><span class="care-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 11 5v8c0 7-11 13-11 13S5 23 5 16V8l11-5Z" stroke="currentColor" stroke-width="1.5"/><path d="m11 16 3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><div><h3>Bảo hành 12 tháng</h3><p>Yên tâm sử dụng, có shop hỗ trợ khi cần.</p></div><strong>12<span>THÁNG</span></strong></article>
+        <article><span class="care-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M25 12a10 10 0 0 0-17-3M7 4v6h6M7 20a10 10 0 0 0 17 3m1 5v-6h-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>Lỗi 1 đổi 1 trong 6 tháng</h3><p>Áp dụng với lỗi từ nhà sản xuất theo điều kiện bảo hành.</p></div></article>
+        <article><span class="care-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="3" y="5" width="26" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><path d="m13 11 7 4-7 4v-8ZM12 29h8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><h3>Hướng dẫn dễ hiểu, hỗ trợ 1:1</h3><p>Kết nối, điều khiển và xử lý những vấn đề thường gặp.</p></div></article>
+      </div>
+    </section>
+    <footer class="site-footer section-wrap" id="support"><div><a class="footer-brand" href="#showroom">HOÀNG TRƯỜNG AUDIO</a><p>Tổng Kho Xưởng Hoàng Trường Audio<br><span data-shop-address>Đường 428, Đại Xuyên, TP. Hà Nội</span></p></div><div class="footer-contact"><a href="tel:0985500095">0985 500 095</a><a href="mailto:hoangtruongaudio@gmail.com">hoangtruongaudio@gmail.com</a></div><div class="policy-links"><a href="/chinh-sach/bao-hanh">Bảo hành</a><a href="/chinh-sach/giao-hang">Giao hàng & đổi trả</a><a href="/chinh-sach/bao-mat">Quyền riêng tư</a><a href="/tra-cuu">Tra cứu đơn</a><a href="/quan-tri">Quản trị</a></div><p class="demo-note">Bản mẫu trưng bày · Giá và hình ảnh minh họa</p></footer>
+  </main>
+
+  <section class="detail-view" id="detail" aria-label="Thông tin sản phẩm" hidden tabindex="-1">
+    <div class="detail-toolbar"><button id="close-detail" type="button" class="back-button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Bộ sưu tập</button><span id="detail-breadcrumb">TAI NGHE / PRO GEN 2 ANC</span><div class="detail-tools"><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="true">Hiệu ứng: Bật</button><span class="detail-counter" id="detail-counter">01 / 05</span></div></div>
+    <div class="detail-hero">
+      <div class="detail-info"><p class="eyebrow" id="detail-category"></p><h1 id="detail-name"></h1><p class="detail-tagline" id="detail-tagline"></p><div class="detail-price"><div id="detail-price"></div><span data-demo-label>Giá minh họa</span></div><p class="shipping-benefit" data-shipping-notice>Miễn phí vận chuyển</p><p class="purchase-note purchase-assurance"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 4v6c0 5-8 9-8 9s-8-4-8-9V7l8-4Z" stroke="currentColor" stroke-width="1.5"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.5"/></svg><span>Bảo hành 12 tháng</span><a href="/chinh-sach/bao-hanh">Xem điều kiện</a></p><p class="detail-description" id="detail-description"></p><div class="detail-tags" id="detail-tags"></div><p id="availability-note" class="availability-note" hidden></p><div class="color-row"><span class="color-swatch" aria-hidden="true"></span><span>Trắng</span><span class="color-note">Dễ phối. Dễ yêu.</span></div><div class="detail-actions"><button type="button" class="dark-button" data-buy-now>Đặt hàng COD</button><button type="button" class="outline-button" data-contact data-contact-topic="pin-mic">Hỏi popup &amp; mic</button></div><div class="detail-secondary-actions"><button type="button" class="product-question" data-add-to-cart>Thêm vào giỏ</button><button type="button" class="specs-shortcut" id="view-specs">Xem thông số</button></div><p class="product-support-note">Shop xác nhận mẫu, tổng tiền và thời gian giao trước khi gửi.</p></div>
+      <div class="detail-visual"><div class="detail-halo" aria-hidden="true"></div><span class="visual-label" aria-hidden="true">NGHE THEO<br>CÁCH CỦA BẠN.</span><div id="detail-art" class="earphone-rig"></div><div class="visual-caption"><span>HOÀNG TRƯỜNG AUDIO</span><button id="replay-animation" class="replay-animation" type="button" aria-label="Xem lại chuyển động tai nghe"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7a6.5 6.5 0 1 1-.5 5M3 3v5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Xem lại</button></div></div>
+      <div class="detail-scroll-cue" id="detail-scroll-cue"><span class="mouse-icon" aria-hidden="true"><i></i></span><span>Cuộn xuống để xem chi tiết</span></div>
+      <button class="edge-teaser" type="button" id="teaser-button"><span id="teaser-text">Từng chi tiết. Thêm mê.</span></button>
+    </div>
+    <nav class="detail-tabs" aria-label="Khám phá sản phẩm"><button type="button" data-jump="detail-story">Đặc điểm</button><button type="button" data-jump="detail-specs">Thông số</button><button type="button" data-jump="product-faqs">Hỏi đáp</button><button type="button" data-jump="detail-warranty">Bảo hành</button></nav>
+    <div class="product-description" id="detail-story"></div>
+    <section class="specs-section section-wrap" id="detail-specs"><div><p class="eyebrow">HIỂU RÕ TRƯỚC KHI CHỌN</p><h2>Thông số sản phẩm.</h2><p>Thông tin của <span id="specs-product-name"></span>.</p></div><dl class="specs-table" id="specs-table"></dl></section>
+    <section class="product-faqs section-wrap" id="product-faqs"></section>
+    <section class="related-products section-wrap"><div><p class="eyebrow">TIẾP TỤC KHÁM PHÁ</p><h2>Một lựa chọn khác<br>cho cách nghe của bạn.</h2></div><button class="next-product" id="next-product" type="button"><span>Xem mẫu tiếp theo</span><strong id="next-product-name"></strong><span aria-hidden="true">+</span></button></section>
+    <section class="detail-warranty section-wrap" id="detail-warranty"><p class="eyebrow">AN TÂM SỬ DỤNG</p><h2>Bảo hành 12 tháng.</h2><p>Lỗi 1 đổi 1 trong 6 tháng với lỗi từ nhà sản xuất theo điều kiện bảo hành. Giữ mã đơn để shop hỗ trợ nhanh hơn.</p><div class="policy-links"><a href="/chinh-sach/bao-hanh">Điều kiện bảo hành</a><a href="/chinh-sach/giao-hang">Giao hàng & đổi trả</a><a href="/chinh-sach/bao-mat">Quyền riêng tư</a></div></section><section class="detail-service section-wrap"><div class="service-panel"><div><p class="eyebrow">LUÔN CÓ SHOP ĐỒNG HÀNH</p><h2>Cần thêm một chút<br>tư vấn?</h2><p>Shop giúp bạn chọn mẫu phù hợp và hướng dẫn sử dụng.</p></div><div><a href="tel:0985500095" class="service-phone">0985 500 095</a><button type="button" class="light-button" data-contact>Thông tin liên hệ</button></div></div></section>
+    <footer class="detail-footer"><span>HOÀNG TRƯỜNG AUDIO</span><span>Bản mẫu · Giá và hình ảnh minh họa</span><button id="back-to-top" type="button">Về đầu sản phẩm</button></footer>
+    <div class="detail-edge-fade" id="detail-edge-fade" aria-hidden="true"></div>
+
+  </section>
+
+  <div class="product-buybar" id="product-buybar" aria-label="Đặt mua sản phẩm đang xem"><div><strong id="buybar-name"></strong><span id="buybar-price"></span><small data-demo-label>Giá minh họa</small></div><div><button type="button" class="outline-button" data-add-to-cart>Thêm vào giỏ</button><button type="button" class="dark-button" data-buy-now>Đặt hàng</button></div></div>
+  <div class="shop-toast" id="shop-toast" role="status" hidden><span id="shop-toast-text"></span><button type="button" data-open-cart>Xem giỏ</button></div>
+
+  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Xem ảnh sản phẩm"><button type="button" id="gallery-close" class="dialog-close" aria-label="Đóng ảnh">×</button><img id="gallery-image" alt=""><p id="gallery-caption"></p></dialog>
+
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-header"><div><p class="eyebrow">HOÀNG TRƯỜNG AUDIO</p><h2 id="cart-title">Giỏ hàng của bạn</h2></div><button type="button" id="cart-close" class="cart-close" aria-label="Đóng giỏ hàng">×</button></div>
+    <div class="cart-mode-note" id="cart-mode-note" hidden>Đơn đặt thử · Giá sản phẩm đang là giá minh họa.</div>
+    <section id="cart-review"><div id="cart-items"></div><div class="cart-empty" id="cart-empty"><span aria-hidden="true">♪</span><h3>Giỏ hàng đang chờ âm nhạc.</h3><p>Chọn chiếc tai nghe bạn yêu thích để bắt đầu.</p><button type="button" class="dark-button" id="cart-continue">Tiếp tục khám phá</button></div><div class="cart-bottom" id="cart-bottom"><div class="cart-total-row"><span>Tiền hàng</span><strong id="cart-total"></strong></div><p class="cart-shipping"><span data-shipping-notice>Miễn phí vận chuyển</span></p><button type="button" class="dark-button" id="cart-checkout">Điền thông tin đặt hàng</button></div></section>
+    <section id="checkout-section" hidden>
+      <button type="button" class="checkout-back" id="checkout-back">Quay lại giỏ hàng</button>
+      <div class="checkout-summary" id="checkout-summary"></div>
+      <form id="checkout-form"><h3>Thông tin nhận hàng</h3><label>Họ và tên<input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Tên người nhận hàng"></label><label>Số điện thoại<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="Số để shop liên hệ xác nhận"></label><label>Địa chỉ nhận hàng<textarea name="address" autocomplete="street-address" required minlength="10" maxlength="400" rows="3" placeholder="Số nhà, đường/thôn, xã/phường, tỉnh/thành phố"></textarea></label><label>Ghi chú <span>(không bắt buộc)</span><textarea name="note" maxlength="500" rows="2" placeholder="Thời gian tiện nghe máy hoặc yêu cầu thêm"></textarea></label><label class="order-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><div class="payment-method"><span class="payment-dot" aria-hidden="true"></span><div><strong>Thanh toán khi nhận hàng</strong><span>Shop gọi xác nhận sản phẩm và tổng thanh toán trước khi gửi.</span></div><span>COD</span></div><p class="checkout-privacy"><a href="/chinh-sach/bao-mat">Quyền riêng tư</a> · Shop sử dụng thông tin bạn cung cấp để liên hệ xác nhận và giao đơn hàng này.</p><p class="checkout-error" id="checkout-error" role="alert" hidden></p><button class="dark-button" type="submit" id="checkout-submit">Gửi yêu cầu đặt hàng</button><p class="checkout-contact">Cần hỗ trợ? <a href="tel:0985500095">0985 500 095</a></p></form>
+    </section>
+    <section class="order-success" id="order-success" hidden><span class="success-icon" aria-hidden="true">✓</span><p class="eyebrow">CẢM ƠN BẠN ĐÃ TIN CHỌN</p><h3>Đã ghi nhận<br>yêu cầu đặt hàng.</h3><strong id="success-order-id"></strong><p id="success-order-message"></p><div id="success-order-summary"></div><a class="dark-button" href="tel:0985500095">Gọi shop xác nhận</a><a href="/tra-cuu" class="outline-button">Tra cứu trạng thái đơn</a><button type="button" class="checkout-back" id="success-continue">Tiếp tục khám phá</button></section>
+  </dialog>
+
+  <dialog id="contact-dialog" aria-labelledby="contact-title"><button class="dialog-close" type="button" id="close-contact" aria-label="Đóng thông tin liên hệ">×</button><span class="contact-mark" aria-hidden="true">HT</span><p class="eyebrow">HOÀNG TRƯỜNG AUDIO</p><h2 id="contact-title">Shop nghe bạn đây.</h2><p id="contact-context">Cùng chọn chiếc tai nghe phù hợp với bạn.</p><a class="contact-phone" href="tel:0985500095">0985 500 095</a><a class="dark-button call-button" href="tel:0985500095">Gọi tư vấn</a><a class="outline-button zalo-link" data-zalo href="https://zalo.me/0985500095" target="_blank" rel="noopener">Nhắn Zalo cho shop</a><a class="email-link" id="contact-email" href="mailto:hoangtruongaudio@gmail.com">Gửi email cho shop</a><p class="contact-address">Đường 428, Đại Xuyên, TP. Hà Nội</p></dialog>
+  <div id="sr-announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
