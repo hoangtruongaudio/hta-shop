@@ -3,9 +3,9 @@ import { createOrderStore } from './d1-orders.mjs';
 import { getCatalog, saveCatalog, runtimeEnv, saveTelegram, saveSetting, setting } from './settings.mjs';
 import { adminIdentity, mutationAllowed, loginCookie } from './admin-auth.mjs';
 import { json, statuses, listOrders, rateLimit, retryNotifications, csvRows } from './operations.mjs';
-async function body(request) {
+async function body(request,max=24000) {
   if (!request.headers.get('content-type')?.includes('application/json')) throw new Error('Cần gửi dữ liệu JSON.');
-  const raw = await request.text(); if (raw.length > 24000) throw new Error('Nội dung quá dài.'); return JSON.parse(raw);
+  const raw = await request.text(); if (raw.length > max) throw new Error('Nội dung quá dài.'); return JSON.parse(raw);
 }
 export async function handleApi(request, ctx) {
   const url = new URL(request.url), path = url.pathname;
@@ -34,9 +34,10 @@ export async function handleApi(request, ctx) {
     if (!identity) return json({ ok:false, hosted:ctx.authMode==='hosted', message:'Cần đăng nhập tài khoản chủ shop.' },401);
     if (path === '/api/admin/session') return json({ok:true,identity});
     if (path === '/api/admin/logout' && request.method === 'POST') return json({ok:true},200,{'set-cookie':'hta_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'});
+    if(path==='/api/admin/products'&&request.method==='POST'){try{return json({ok:true,...await saveCatalog(db,{create:await body(request)})});}catch(e){return json({ok:false,message:e.message},400);}}
     if (path === '/api/admin/catalog') {
-      if (request.method === 'GET') return json(await getCatalog(db));
-      if (request.method === 'PUT') { try { return json({ok:true,...await saveCatalog(db, await body(request))}); } catch (e) { return json({ok:false,message:e.message},400); } }
+      if (request.method === 'GET') return json(await getCatalog(db,true));
+      if (request.method === 'PUT') { try { return json({ok:true,...await saveCatalog(db, await body(request,512000))}); } catch (e) { return json({ok:false,message:e.message},400); } }
     }
     const env = await runtimeEnv(db,sourceEnv);
     if (path === '/api/admin/telegram') {
