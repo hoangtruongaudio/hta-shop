@@ -1,3 +1,4 @@
+import { uploadProductImage,productImage } from '../server/product-media.mjs';
 import { handleApi } from '../server/api.mjs';
 import { renderPage, seoFile } from '../server/pages.mjs';
 import { hash, mutationAllowed } from '../server/admin-auth.mjs';
@@ -35,13 +36,16 @@ async function bounded(request,max){
 export async function fetchSite(request,env){
   try{
     const url=new URL(request.url),path=url.pathname;
+    const publicEnv={...env,HTA_SITE_URL:env.HTA_SITE_URL||url.origin};
     // Only public/ is served by the asset binding. Never expose source, SQL or local state.
     if(path.split('/').some(s=>s.startsWith('.'))||path.includes('\\'))return new Response('Không tìm thấy',{status:404});
+    if(path.startsWith('/media/'))return await productImage(request,env.DB);
     if(path.startsWith('/api/')){
       if(!env.DB)return json({ok:false,message:'Chưa kết nối cơ sở dữ liệu.'},503);
       const context={db:env.DB,env:{...env,HTA_PRIVATE_UPDATER:'false'},authMode:'local',localAuth:typeof env.HTA_SETTINGS_KEY==='string'&&env.HTA_SETTINGS_KEY.length>=32?{secret:env.HTA_SETTINGS_KEY}:null,clientKey:request.headers.get('CF-Connecting-IP')||'unknown'};
+      if(path==='/api/admin/media')return await uploadProductImage(request,context);
       if(!['GET','HEAD'].includes(request.method)){
-        request=await bounded(request,path==='/api/orders'?12000:24000);
+        request=await bounded(request,path==='/api/orders'?12000:path==='/api/admin/catalog'?512000:24000);
         if(!request)return json({ok:false,message:'Nội dung quá dài.'},413);
       }
       if(path==='/api/admin/login'&&request.method==='POST')return login(request,context);
@@ -51,9 +55,9 @@ export async function fetchSite(request,env){
     if(path==='/quan-tri'||path==='/quan-tri/'){
       return new Response(request.method==='HEAD'?null:adminTemplate,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}});
     }
-    if(path==='/robots.txt'||path==='/sitemap.xml')return seoFile(request,{db:env.DB,env});
+    if(path==='/robots.txt'||path==='/sitemap.xml')return seoFile(request,{db:env.DB,env:publicEnv});
     if(path==='/'||path==='/tra-cuu'||path.startsWith('/san-pham/')||path.startsWith('/chinh-sach/')){
-      const response=await renderPage(request,template,{db:env.DB,env});
+      const response=await renderPage(request,template,{db:env.DB,env:publicEnv});
       return request.method==='HEAD'?new Response(null,{status:response.status,headers:response.headers}):response;
     }
     return env.ASSETS.fetch(request);
