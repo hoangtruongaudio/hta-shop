@@ -6,13 +6,29 @@
     const image = (src, alt, className = '') => { const e = node('img', className); e.src = src; e.alt = alt; e.loading = 'lazy'; e.decoding = 'async'; e.width = src.includes('product.webp') ? 1254 : 1536; e.height = src.includes('product.webp') ? 1254 : 1024; if(src.includes('lifestyle-1536.webp')) { e.srcset = [640,1024,1536].map(w=>`${src.replace('1536',w)} ${w}w`).join(','); e.sizes='(max-width:760px) 100vw, 80vw'; } return e; };
     const title = (lines, className = '') => { const e = node('h2', className); lines.forEach((line, i) => { if (i) e.append(document.createElement('br')); e.append(document.createTextNode(line)); }); return e; };
     const small = (text) => node('p', 'eyebrow', text);
+    let videoCleanups=[];
+    function stopVideos(){videoCleanups.forEach(clean=>clean());videoCleanups=[];root.querySelectorAll('audio,video').forEach(media=>media.pause());}
+    function viewportVideo(video){
+      video.muted=true;video.defaultMuted=true;video.setAttribute('muted','');video.setAttribute('playsinline','');
+      if(!('IntersectionObserver' in window))return;
+      let inView=false,userPaused=false,suppressPause=false,disposed=false;
+      const canPlay=()=>inView&&!document.hidden&&!document.getElementById('detail').hidden&&video.isConnected&&!userPaused&&!video.ended;
+      const pause=()=>{if(!video.paused){suppressPause=true;video.pause();}};
+      const update=()=>{if(canPlay()){const pending=video.play();pending?.then(()=>{if(disposed||!canPlay())pause();}).catch(()=>{});}else pause();};
+      const onPause=()=>{if(suppressPause){suppressPause=false;return;}if(inView&&!document.hidden)userPaused=true;};
+      const onPlay=()=>{userPaused=false;if(!inView||document.hidden)pause();};
+      const onEnd=()=>{userPaused=true;};
+      const observer=new IntersectionObserver(entries=>{for(const entry of entries){const next=entry.isIntersecting&&entry.intersectionRatio>=.55;if(next!==inView){inView=next;update();}}},{threshold:[0,.55],rootMargin:'-100px 0px -80px 0px'});
+      video.addEventListener('pause',onPause);video.addEventListener('play',onPlay);video.addEventListener('ended',onEnd);document.addEventListener('visibilitychange',update);observer.observe(video);
+      videoCleanups.push(()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',update);video.removeEventListener('pause',onPause);video.removeEventListener('play',onPlay);video.removeEventListener('ended',onEnd);pause();});
+    }
     function render(product) {
-      root.querySelectorAll('audio,video').forEach(media=>media.pause());
+      stopVideos();
       const d = product.details, fragment = document.createDocumentFragment();
       if(product.custom){
         const block=node('section','pd-real-media');block.append(small('CHI TIẾT SẢN PHẨM'),title([product.name]),image(product.realPhoto||product.media.product,product.name),node('p','custom-description',product.description));
         const frame=node('section','pd-real-media');frame.append(title(['Video sản phẩm.']));
-        if(product.videoUrl){const v=node('video','pd-product-video');v.src=product.videoUrl;v.controls=true;v.preload='none';v.setAttribute('playsinline','');frame.append(v);}else{frame.append(node('div','pd-video-placeholder','Video sản phẩm · Chưa có video'));}
+        if(product.videoUrl){const v=node('video','pd-product-video');v.src=product.videoUrl;v.controls=true;v.preload='none';v.setAttribute('playsinline','');viewportVideo(v);frame.append(v);}else{frame.append(node('div','pd-video-placeholder','Video sản phẩm · Chưa có video'));}
         root.replaceChildren(block,frame);faqRoot.replaceChildren();return;
       }
       const guide = product.purchaseGuide;
@@ -138,7 +154,7 @@
         const video=node('video','pd-product-video'); video.controls=true;video.preload='none';video.src=product.videoUrl;video.setAttribute('playsinline','');video.setAttribute('aria-label',`Video thực tế ${product.name}`);
         if(product.realPhoto) video.poster=product.realPhoto;
         video.append(node('p','','Trình duyệt chưa hỗ trợ phát video.'));
-        actual.append(video);
+        viewportVideo(video);actual.append(video);
         video.addEventListener('error',()=>{const note=node('p','pd-media-note','Video hiện chưa tải được. Vui lòng thử lại sau.');actual.append(note);},{once:true});
       }else{
         const empty=node('div','pd-video-placeholder');empty.setAttribute('role','img');empty.setAttribute('aria-label',`Khung video ${product.name}, chưa có video`);
@@ -157,7 +173,7 @@
       d.faqs.forEach((faq) => { const entry = node('details'); entry.append(node('summary', '', faq.question), node('p', '', faq.answer)); faqList.append(entry); });
       faqRoot.replaceChildren(faqHeading, faqList);
     }
-    document.addEventListener('hta:home',()=>root.querySelectorAll('audio,video').forEach(media=>media.pause()));
+    document.addEventListener('hta:home',stopVideos);
     document.addEventListener('hta:product', (event) => render(event.detail.product));
     document.getElementById('gallery-close').addEventListener('click', () => gallery.close());
     gallery.addEventListener('click', (event) => { if (event.target === gallery) gallery.close(); });
