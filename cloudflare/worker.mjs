@@ -1,3 +1,4 @@
+import {uploadProductVideo,productVideo} from '../server/product-video.mjs';
 import { uploadProductImage,productImage } from '../server/product-media.mjs';
 import { handleApi } from '../server/api.mjs';
 import { renderPage, seoFile } from '../server/pages.mjs';
@@ -39,10 +40,12 @@ export async function fetchSite(request,env){
     const publicEnv={...env,HTA_SITE_URL:env.HTA_SITE_URL||url.origin};
     // Only public/ is served by the asset binding. Never expose source, SQL or local state.
     if(path.split('/').some(s=>s.startsWith('.'))||path.includes('\\'))return new Response('Không tìm thấy',{status:404});
+    if(path.startsWith('/videos/'))return await productVideo(request,env.PRODUCT_VIDEOS);
     if(path.startsWith('/media/'))return await productImage(request,env.DB);
     if(path.startsWith('/api/')){
       if(!env.DB)return json({ok:false,message:'Chưa kết nối cơ sở dữ liệu.'},503);
       const context={db:env.DB,env:{...env,HTA_PRIVATE_UPDATER:'false'},authMode:'local',localAuth:typeof env.HTA_SETTINGS_KEY==='string'&&env.HTA_SETTINGS_KEY.length>=32?{secret:env.HTA_SETTINGS_KEY}:null,clientKey:request.headers.get('CF-Connecting-IP')||'unknown'};
+      if(path==='/api/admin/videos')return await uploadProductVideo(request,context);
       if(path==='/api/admin/media')return await uploadProductImage(request,context);
       if(!['GET','HEAD'].includes(request.method)){
         request=await bounded(request,path==='/api/orders'?12000:path==='/api/admin/catalog'?512000:24000);

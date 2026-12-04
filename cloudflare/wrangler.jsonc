@@ -7,7 +7,7 @@
   "assets": {
     "directory": "../public",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/media/*", "/api/*", "/quan-tri", "/quan-tri/*", "/san-pham/*", "/chinh-sach/*", "/tra-cuu", "/robots.txt", "/sitemap.xml"]
+    "run_worker_first": ["/", "/media/*", "/videos/*", "/api/*", "/quan-tri", "/quan-tri/*", "/san-pham/*", "/chinh-sach/*", "/tra-cuu", "/robots.txt", "/sitemap.xml"]
   },
   "d1_databases": [{
     "binding": "DB",
@@ -15,6 +15,7 @@
     "database_id": "4d698c36-ecfd-48bc-ac2d-bcc0e04d304e",
     "migrations_dir": "../drizzle"
   }],
+  "r2_buckets": [{"binding":"PRODUCT_VIDEOS","bucket_name":"hta-shop-videos"}],
   "rules": [{"type":"Text","globs":["**/*.html"],"fallthrough":true}],
   "vars": {"ORDER_TEST_MODE":"false","HTA_PUBLIC_INDEXING":"false"}
 }
