@@ -1,3 +1,5 @@
+import { purgeChats } from '../server/chatbot-store.mjs';
+import { retryChatNotices } from '../server/chatbot-telegram.mjs';
 import {uploadProductVideo,productVideo} from '../server/product-video.mjs';
 import { uploadProductImage,productImage } from '../server/product-media.mjs';
 import { handleApi } from '../server/api.mjs';
@@ -44,7 +46,7 @@ export async function fetchSite(request,env){
     if(path.startsWith('/media/'))return await productImage(request,env.DB);
     if(path.startsWith('/api/')){
       if(!env.DB)return json({ok:false,message:'Chưa kết nối cơ sở dữ liệu.'},503);
-      const context={db:env.DB,env:{...env,HTA_PRIVATE_UPDATER:'false'},authMode:'local',localAuth:typeof env.HTA_SETTINGS_KEY==='string'&&env.HTA_SETTINGS_KEY.length>=32?{secret:env.HTA_SETTINGS_KEY}:null,clientKey:request.headers.get('CF-Connecting-IP')||'unknown'};
+      const context={db:env.DB,env:{...publicEnv,HTA_PRIVATE_UPDATER:'false'},authMode:'local',localAuth:typeof env.HTA_SETTINGS_KEY==='string'&&env.HTA_SETTINGS_KEY.length>=32?{secret:env.HTA_SETTINGS_KEY}:null,clientKey:request.headers.get('CF-Connecting-IP')||'unknown'};
       if(path==='/api/admin/videos')return await uploadProductVideo(request,context);
       if(path==='/api/admin/media')return await uploadProductImage(request,context);
       if(!['GET','HEAD'].includes(request.method)){
@@ -66,7 +68,12 @@ export async function fetchSite(request,env){
     return env.ASSETS.fetch(request);
   }catch{return json({ok:false,message:'Chưa xử lý được yêu cầu. Kiểm tra cấu hình D1 và bảng dữ liệu nếu vừa triển khai.'},503);}
 }
-export default {async fetch(request,env){
+export default {
+async scheduled(_controller,env,ctx){
+  if (!env.DB) return;
+  ctx.waitUntil(purgeChats(env.DB).then(() => env.HTA_SITE_URL ? retryChatNotices({db:env.DB,env}) : undefined));
+},
+async fetch(request,env){
   const result=await fetchSite(request,env),response=new Response(result.body,result);
   response.headers.set('X-Content-Type-Options','nosniff');response.headers.set('Referrer-Policy','strict-origin-when-cross-origin');response.headers.set('X-Frame-Options','SAMEORIGIN');
   if(new URL(request.url).protocol==='https:')response.headers.set('Strict-Transport-Security','max-age=31536000');

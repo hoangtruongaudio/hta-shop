@@ -1,3 +1,6 @@
+import { handleChat, handleAdminChat } from './chatbot.mjs';
+import { attributeChatOrder } from './chatbot-store.mjs';
+import { lookupOrder } from './order-tracking.mjs';
 import { handleOrder, telegramReady } from './orders.mjs';
 import { createOrderStore } from './d1-orders.mjs';
 import { getCatalog, saveCatalog, runtimeEnv, saveTelegram, saveSetting, setting } from './settings.mjs';
@@ -11,6 +14,7 @@ export async function handleApi(request, ctx) {
   const url = new URL(request.url), path = url.pathname;
   const { db, env: sourceEnv = {}, fetchImpl = fetch } = ctx;
   if (!db) return json({ ok:false, message:'Chưa có cơ sở dữ liệu.' }, 503);
+  if (path.startsWith('/api/chat/')) return handleChat(request,ctx,body);
   const orders = createOrderStore(db);
   // This shared worker endpoint is gated by Sites owner-private access. Disable before widening the Site audience.
   if (path === '/api/maintenance/retry-notifications') {
@@ -39,6 +43,7 @@ export async function handleApi(request, ctx) {
       if (request.method === 'GET') return json(await getCatalog(db,true));
       if (request.method === 'PUT') { try { return json({ok:true,...await saveCatalog(db, await body(request,512000))}); } catch (e) { return json({ok:false,message:e.message},400); } }
     }
+    if (path === '/api/admin/chat' || path === '/api/admin/chat/config') return handleAdminChat(request,ctx,body);
     const env = await runtimeEnv(db,sourceEnv);
     if (path === '/api/admin/telegram') {
       if (request.method === 'GET') return json({configured:telegramReady(env),testMode:env.ORDER_TEST_MODE==='true',canSave:Boolean(env.HTA_SETTINGS_KEY),chatId:env.TELEGRAM_CHAT_ID ? '…'+env.TELEGRAM_CHAT_ID.slice(-4):''});
@@ -79,11 +84,9 @@ export async function handleApi(request, ctx) {
     if (request.headers.get('origin') !== url.origin) return json({ok:false},403);
     if (!await rateLimit(db,'track',ctx.clientKey,12)) return json({ok:false,message:'Bạn vui lòng thử lại sau 10 phút.'},429);
     const input = await body(request);
-    const phone = String(input.phone||'').replace(/[\s().-]/g,'').replace(/^\+?84/,'0');
-    const row = await db.prepare('SELECT payload,order_status FROM orders WHERE order_id=?').bind(String(input.id||'').trim().toUpperCase()).first();
-    const order = row ? JSON.parse(row.payload) : null;
-    if (!order || order.customer.phone !== phone) return json({ok:false,message:'Chưa tìm thấy đơn khớp mã và SĐT. Kiểm tra lại hoặc liên hệ shop.'},404);
-    return json({ok:true,order:{id:order.id,status:row.order_status,statusLabel:statuses[row.order_status],createdAt:order.createdAt,items:order.items,total:order.total,demoPricing:order.demoPricing}});
+    const order = await lookupOrder(db,input.id,input.phone);
+    if (!order) return json({ok:false,message:'Chưa tìm thấy đơn khớp mã và SĐT. Kiểm tra lại hoặc liên hệ shop.'},404);
+    return json({ok:true,order});
   }
   if (path === '/api/store-status' && request.method === 'GET') {
     const [env,c] = await Promise.all([runtimeEnv(db,sourceEnv),getCatalog(db)]);
@@ -91,7 +94,12 @@ export async function handleApi(request, ctx) {
   }
   if (path === '/api/orders') {
     const [env,c] = await Promise.all([runtimeEnv(db,sourceEnv),getCatalog(db)]);
-    return handleOrder(request,{env,orders,fetchImpl,clientKey:ctx.clientKey,productCatalog:new Map(c.products.map(p=>[p.id,p])),shopConfig:c.store});
+    const response = await handleOrder(request,{env,orders,fetchImpl,clientKey:ctx.clientKey,productCatalog:new Map(c.products.map(p=>[p.id,p])),shopConfig:c.store});
+    if (response.ok && request.headers.get('cookie')?.includes('hta_chat=')) {
+      try { const {order,duplicate} = await response.clone().json(); if (order && !duplicate) await attributeChatOrder(db,request,order); }
+      catch { /* Chat analytics must not affect the checkout response. */ }
+    }
+    return response;
   }
   return json({ok:false,message:'Không tìm thấy chức năng.'},404);
 }

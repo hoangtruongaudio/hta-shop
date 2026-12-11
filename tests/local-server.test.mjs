@@ -66,7 +66,7 @@ test('chạy migration nhiều lần giữ dữ liệu đã có, kể cả đư�
   a.sqlite.prepare('CREATE TABLE saved_marker (value TEXT)').run(); a.sqlite.prepare('INSERT INTO saved_marker VALUES (?)').run('giữ nguyên'); a.close();
   const b = openLocalDatabase({ databasePath });
   assert.equal(b.sqlite.prepare('SELECT value FROM saved_marker').get().value, 'giữ nguyên');
-  assert.equal(b.sqlite.prepare('SELECT COUNT(*) AS count FROM _local_migrations').get().count, 2); b.close();
+  assert.equal(b.sqlite.prepare('SELECT COUNT(*) AS count FROM _local_migrations').get().count, 3); b.close();
 });
 test('migration lỗi được rollback và không bị đánh dấu đã áp dụng', (t) => {
   const directory = temp(t), migrationsPath = path.join(directory, 'drizzle'), databasePath = path.join(directory, 'orders.sqlite');

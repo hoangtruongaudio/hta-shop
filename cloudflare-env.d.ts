@@ -1,6 +1,10 @@
 declare namespace Cloudflare {
   interface Env {
     DB?: D1Database;
+    AI?: Ai;
+    HTA_CHAT_AI_ALLOWED?: string;
+    HTA_CHAT_WEBHOOK_SECRET?: string;
+    HTA_CHAT_TELEGRAM_ADMIN_IDS?: string;
     BUCKET?: R2Bucket;
     TELEGRAM_BOT_TOKEN?: string;
     TELEGRAM_CHAT_ID?: string;
