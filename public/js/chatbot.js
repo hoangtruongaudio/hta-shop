@@ -5,10 +5,14 @@
   root.className = 'hta-chat';
   root.setAttribute('aria-label','HTA AI Assistant');
   root.innerHTML = `
-    <button class="hta-chat-launch" type="button" aria-expanded="false" aria-controls="hta-chat-panel"><span aria-hidden="true">✦</span> <span>Trợ lý HTA</span></button>
+    <button class="hta-chat-launch" type="button" aria-label="Mở hỗ trợ HTA" aria-describedby="hta-chat-move" aria-expanded="false" aria-controls="hta-chat-panel">
+      <img src="/assets/ui/hta-support.webp" width="52" height="52" alt="" draggable="false">
+      <span class="hta-chat-ready" aria-hidden="true"></span>
+    </button>
+    <span id="hta-chat-move" class="hta-chat-sr">Kéo nút hoặc dùng các phím mũi tên để đổi vị trí. Phím Home đưa nút về góc dưới.</span>
     <section id="hta-chat-panel" class="hta-chat-panel" aria-labelledby="hta-chat-title" hidden>
       <header class="hta-chat-header">
-        <span class="hta-chat-avatar" aria-hidden="true">HTA</span>
+        <img class="hta-chat-avatar" src="/assets/ui/hta-support.webp" width="34" height="34" alt="" draggable="false">
         <div><h2 id="hta-chat-title">HTA AI Assistant</h2><p class="hta-chat-state">Sẵn sàng hỗ trợ</p></div>
         <button class="hta-chat-icon" type="button" data-chat-min aria-label="Thu nhỏ">−</button>
         <button class="hta-chat-icon" type="button" data-chat-close aria-label="Đóng khung chat">×</button>
@@ -37,6 +41,16 @@
   document.body.append(root);
   const find = selector => root.querySelector(selector);
   const panel=find('.hta-chat-panel'), launch=find('.hta-chat-launch'), scroll=find('.hta-chat-scroll');
+  const buybar=document.getElementById('product-buybar'), toast=document.getElementById('shop-toast');
+  const cart=document.getElementById('cart-dialog'), cartButton=document.getElementById('cart-toggle');
+  const positionKey='hta-chat-position';
+  const defaultPosition={x:1,y:1};
+  let position=defaultPosition, drag=null, suppressClick=false, layoutFrame=0;
+  try {
+    const saved=JSON.parse(localStorage.getItem(positionKey));
+    if ([saved?.x,saved?.y].every(value=>Number.isFinite(value) && value>=0 && value<=1)) position=saved;
+  } catch { /* The launcher still works when storage is blocked. */ }
+
   const messages=find('.hta-chat-messages'), compose=find('.hta-chat-compose'), input=compose.elements.question;
   const order=find('.hta-chat-order'), feedback=find('.hta-chat-feedback');
   const money=new Intl.NumberFormat('vi-VN');
@@ -155,10 +169,82 @@
     finally { syncing=false; schedule(); }
   }
 
+  const clamp = (value,min,max) => Math.min(Math.max(min,value),Math.max(min,max));
+
+  function bounds() {
+    const viewport=window.visualViewport;
+    const x=viewport?.offsetLeft || 0, y=viewport?.offsetTop || 0;
+    const css=getComputedStyle(root);
+    const right=Math.min(document.documentElement.clientWidth,x+(viewport?.width ?? innerWidth));
+    const bottom=Math.min(document.documentElement.clientHeight,y+(viewport?.height ?? innerHeight));
+    let floor=bottom;
+    if (buybar?.classList.contains('is-visible') && buybar.offsetHeight) {
+      floor=Math.min(floor,document.documentElement.clientHeight-buybar.offsetHeight);
+    }
+    if (toast && !toast.hidden && toast.offsetHeight) floor=Math.min(floor,toast.getBoundingClientRect().top);
+    const size=parseFloat(css.getPropertyValue('--hta-launch-size'));
+    const left=x+parseFloat(css.paddingLeft), top=y+parseFloat(css.paddingTop);
+    return {left,top,right:right-parseFloat(css.paddingRight),
+      bottom:Math.max(top+size,floor-parseFloat(css.paddingBottom)),size};
+  }
+
+  function layout() {
+    const frame=bounds();
+    const {left,top,right,bottom,size}=frame;
+    const rangeX=Math.max(0,right-left-size), rangeY=Math.max(0,bottom-top-size);
+    const rect=cartButton?.getBoundingClientRect();
+    const cartVisible=rect?.height>0 && rect.bottom>top && rect.top<bottom;
+    let x=left+rangeX*position.x, y=top+rangeY*position.y;
+    if (cartVisible && x<rect.right+5 && x+size>rect.left-5 && y<rect.bottom+5 && y+size>rect.top-5) {
+      if (rect.bottom+5<=top+rangeY) y=rect.bottom+5;
+      else x=clamp(rect.left-size-5,left,left+rangeX);
+    }
+    launch.style.left=x+'px';
+    launch.style.top=y+'px';
+    if (panel.hidden) return;
+    const ceiling=cartVisible && rect.bottom<top+110 ? Math.max(top,rect.bottom+8) : top;
+    const width=Math.min(320,right-left);
+    const height=Math.min(390,Math.max(0,bottom-ceiling));
+    const above=y-ceiling-8, below=bottom-y-size-8;
+    const alignedX=position.x<0.5 ? x : x+size-width;
+    let panelX=alignedX, panelY=above>=below ? y-height-8 : y+size+8;
+    if (Math.max(above,below)<height) {
+      const nextRight=x+size+8, nextLeft=x-width-8;
+      if (nextRight+width<=right) panelX=nextRight;
+      else if (nextLeft>=left) panelX=nextLeft;
+      if (panelX!==alignedX) panelY=y+(size-height)/2;
+    }
+    panel.style.left=clamp(panelX,left,right-width)+'px';
+    panel.style.top=clamp(panelY,ceiling,bottom-height)+'px';
+    panel.style.width=width+'px';
+    panel.style.height=height+'px';
+  }
+
+  function scheduleLayout() {
+    if (!layoutFrame) layoutFrame=requestAnimationFrame(()=>{
+      layoutFrame=0;
+      layout();
+    });
+  }
+
+  function moveLauncher(x,y) {
+    const {left,top,right,bottom,size}=bounds();
+    const rangeX=Math.max(0,right-left-size),rangeY=Math.max(0,bottom-top-size);
+    position={x:rangeX ? clamp((x-left)/rangeX,0,1) : position.x,
+      y:rangeY ? clamp((y-top)/rangeY,0,1) : position.y};
+    scheduleLayout();
+  }
+
+  function savePosition() {
+    try { localStorage.setItem(positionKey,JSON.stringify(position)); }
+    catch { /* Position remains available for this page. */ }
+  }
+
   function toggle(open, restoreFocus=true) {
     panel.hidden=!open;
     launch.hidden=open;
     launch.setAttribute('aria-expanded',String(open));
+    layout();
     state('hta-chat-open',open?'1':'0');
     if (open) {
       lastActivity=Date.now();
@@ -223,7 +309,54 @@
   find('[data-order-close]').onclick=()=>{order.reset();order.hidden=true;input.focus();};
   find('[data-chat-min]').onclick=()=>toggle(false);
   find('[data-chat-close]').onclick=()=>{toggle(false);hint('');};
-  launch.onclick=()=>toggle(true);
+  launch.addEventListener('pointerdown',event=>{
+    if (!event.isPrimary || event.button!==0 || drag) return;
+    const rect=launch.getBoundingClientRect();
+    suppressClick=false;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:rect.left,top:rect.top,moved:false};
+    launch.setPointerCapture(event.pointerId);
+  });
+  launch.addEventListener('pointermove',event=>{
+    if (drag?.id!==event.pointerId) return;
+    const dx=event.clientX-drag.x, dy=event.clientY-drag.y;
+    if (!drag.moved && Math.hypot(dx,dy)<7) return;
+    drag.moved=true;
+    launch.classList.add('is-dragging');
+    moveLauncher(drag.left+dx,drag.top+dy);
+  });
+  const finishDrag=event=>{
+    if (drag?.id!==event.pointerId) return;
+    if (drag.moved) {
+      suppressClick=true;
+      savePosition();
+    }
+    drag=null;
+    launch.classList.remove('is-dragging');
+  };
+  launch.addEventListener('pointerup',finishDrag);
+  launch.addEventListener('pointercancel',finishDrag);
+  launch.addEventListener('lostpointercapture',finishDrag);
+  launch.addEventListener('click',event=>{
+    if (suppressClick && event.detail!==0) {
+      suppressClick=false;
+      return;
+    }
+    toggle(true);
+  });
+  launch.addEventListener('keydown',event=>{
+    const shifts={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if (!Object.hasOwn(shifts,event.key) && event.key!=='Home') return;
+    event.preventDefault();
+    if (event.key==='Home') {
+      position=defaultPosition;
+      scheduleLayout();
+    } else {
+      const {left,top}=launch.getBoundingClientRect(), [dx,dy]=shifts[event.key];
+      const step=event.shiftKey?64:24;
+      moveLauncher(left+dx*step,top+dy*step);
+    }
+    savePosition();
+  });
   panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();toggle(false);}});
   find('[data-chat-delete]').onclick=async ()=>{
     if (pending || !confirm('Xóa lịch sử trò chuyện trên thiết bị và máy chủ?')) return;
@@ -236,21 +369,20 @@
   };
   document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(timer):(!panel.hidden && sync()));
 
-  const buybar=document.getElementById('product-buybar');
   if (buybar) {
-    const offset=()=>root.style.setProperty('--hta-buybar',buybar.classList.contains('is-visible')?buybar.offsetHeight+'px':'0px');
-    new MutationObserver(offset).observe(buybar,{attributes:true,attributeFilter:['class']});
-    new ResizeObserver(offset).observe(buybar);
-    offset();
+    new MutationObserver(scheduleLayout).observe(buybar,{attributes:true,attributeFilter:['class']});
+    new ResizeObserver(scheduleLayout).observe(buybar);
   }
-  const cart=document.getElementById('cart-dialog'), toast=document.getElementById('shop-toast');
   if (cart) new MutationObserver(()=>{
     root.classList.toggle('is-checkout',cart.open);
     if (cart.open && !panel.hidden) toggle(false,false);
+    scheduleLayout();
   }).observe(cart,{attributes:true,attributeFilter:['open']});
-  if (toast) {
-    const offset=()=>root.style.setProperty('--hta-toast',toast.hidden?'0px':toast.offsetHeight+'px');
-    new MutationObserver(offset).observe(toast,{attributes:true,attributeFilter:['hidden']});
-  }
+  if (toast) new MutationObserver(scheduleLayout).observe(toast,{attributes:true,attributeFilter:['hidden']});
+  if (cartButton) window.addEventListener('scroll',scheduleLayout,{passive:true});
+  window.addEventListener('resize',scheduleLayout);
+  window.visualViewport?.addEventListener('resize',scheduleLayout);
+  window.visualViewport?.addEventListener('scroll',scheduleLayout);
   if (state('hta-chat-open')==='1') toggle(true,false);
+  else layout();
 })();

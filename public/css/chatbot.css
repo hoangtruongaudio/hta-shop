@@ -2,9 +2,12 @@
   --hta-navy:#0c1b48;
   --hta-blue:#62a7ea;
   --hta-gold:#f2ae1e;
+  --hta-launch-size:56px;
   position:fixed;
-  right:max(1rem,env(safe-area-inset-right));
-  bottom:calc(max(1rem,env(safe-area-inset-bottom)) + var(--hta-buybar,0px) + var(--hta-toast,0px));
+  inset:0;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
+    max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  pointer-events:none;
   z-index:80;
   color:var(--hta-navy);
   font:normal 0.875rem/1.45 system-ui,sans-serif;
@@ -14,7 +17,7 @@
 .hta-chat :is(button,a,input,textarea):focus-visible { outline:2px solid #246bab; outline-offset:3px; }
 .hta-chat button { cursor:pointer; }
 .hta-chat button:disabled { opacity:.55; cursor:wait; }
-.hta-chat-launch, .hta-chat-primary {
+.hta-chat-primary {
   border:1px solid transparent;
   border-radius:999px;
   background:var(--hta-navy);
@@ -22,13 +25,28 @@
   padding:.62rem 1rem;
   font-weight:700 !important;
 }
-.hta-chat-launch { min-height:45px; box-shadow:0 6px 24px #0c1b4833; }
-.hta-chat-launch span:first-child { color:var(--hta-gold); margin-right:.2rem; }
+.hta-chat-launch, .hta-chat-panel { position:absolute; pointer-events:auto; box-sizing:border-box; }
+.hta-chat-launch {
+  display:grid;
+  place-items:center;
+  width:var(--hta-launch-size);
+  height:var(--hta-launch-size);
+  padding:3px;
+  border:1px solid #a4c8ee;
+  border-radius:50%;
+  background:#f5faff;
+  box-shadow:0 4px 17px #0c1b4859;
+  touch-action:none;
+  user-select:none;
+  cursor:grab !important;
+}
+.hta-chat-launch.is-dragging { cursor:grabbing !important; }
+.hta-chat-launch img { width:100%; height:100%; object-fit:cover; border-radius:50%; pointer-events:none; }
+.hta-chat-ready { position:absolute; right:0; bottom:0; width:.8rem; height:.8rem; border:2px solid white; border-radius:50%; background:#157c58; pointer-events:none; }
 .hta-chat-panel {
   display:flex;
   flex-direction:column;
-  width:min(24rem,calc(100vw - 2rem));
-  height:min(36rem,calc(100dvh - 2rem - var(--hta-buybar,0px) - var(--hta-toast,0px)));
+  container-type:size;
   border:1px solid #cedff2;
   border-radius:1.25rem;
   background:#fff;
@@ -39,23 +57,19 @@
   display:grid;
   grid-template-columns:auto 1fr auto auto;
   align-items:center;
-  gap:.5rem;
-  padding:.72rem .8rem;
+  gap:.45rem;
+  padding:.52rem .62rem;
   background:var(--hta-navy);
   color:white;
 }
 .hta-chat-avatar {
-  display:grid;
-  place-items:center;
-  width:2.5rem;
-  aspect-ratio:1;
+  display:block;
+  width:2.125rem;
+  height:2.125rem;
+  object-fit:cover;
   border-radius:50%;
   background:var(--hta-blue);
-  color:var(--hta-navy);
   border:2px solid #cde7ff;
-  font-weight:800;
-  font-size:.7rem;
-  letter-spacing:.075em;
 }
 .hta-chat-header h2 { color:inherit; margin:0; font:700 1rem/1.2 system-ui,sans-serif; }
 .hta-chat-header p { color:#ecf5ff; margin:.25rem 0 0; font-size:.75rem; }
@@ -85,10 +99,12 @@
 .hta-chat footer { display:flex; justify-content:space-between; align-items:center; padding:0 .75rem .48rem; font-size:.72rem; }
 .hta-chat-plain { color:#174b83; border:0; padding:.25rem; background:transparent; text-decoration:underline; }
 .hta-chat-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@container (max-height: 275px) {
+  .hta-chat-suggestions { display:none; }
+  .hta-chat-header { padding-block:.3rem; }
+  .hta-chat-order { max-height:48%; }
+}
 @media(max-width:36rem) {
-  .hta-chat { left:max(.6rem,env(safe-area-inset-left)); display:flex; justify-content:flex-end; pointer-events:none; right:max(.6rem,env(safe-area-inset-right)); bottom:calc(max(.6rem,env(safe-area-inset-bottom)) + var(--hta-buybar,0px) + var(--hta-toast,0px)); }
-  .hta-chat > * { pointer-events:auto; }
-  .hta-chat-panel { width:min(24rem,100%); height:min(32rem,calc(100dvh - 1.2rem - var(--hta-buybar,0px) - var(--hta-toast,0px))); }
   .hta-chat input,.hta-chat textarea { font-size:1rem; }
 }
 @media(prefers-reduced-motion:reduce) { .hta-chat-feedback.is-typing::after { animation:none; } }

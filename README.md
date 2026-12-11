@@ -53,7 +53,7 @@ Gói xuất dùng giá/nội dung mặc định từ mã nguồn. Nếu đã s�
 
 ## HTA AI Assistant
 
-Khung chat hỗ trợ chọn mẫu theo ngân sách, xem giá và tình trạng nhận đơn, mở giỏ, tra cứu và gửi yêu cầu cho nhân viên. Trang `/quan-tri` có mục **Hội thoại HTA AI Assistant** để xem, trả lời, tiếp quản, chỉnh FAQ và theo dõi lượt gọi AI. Mục **Xóa chat** trong widget xóa lịch sử phiên trên máy chủ.
+Khung chat hỗ trợ chọn mẫu theo ngân sách, xem giá và tình trạng nhận đơn, mở giỏ, tra cứu và gửi yêu cầu cho nhân viên. Trang `/quan-tri` có mục **Hội thoại HTA AI Assistant** để xem, trả lời, tiếp quản, chỉnh FAQ và theo dõi lượt gọi AI. Mục **Xóa chat** trong widget xóa lịch sử phiên trên máy chủ. Kéo avatar nhân viên để đổi vị trí hoặc bấm để mở chat. Khi avatar có tiêu điểm, dùng phím mũi tên để di chuyển và phím Home để đưa về góc dưới bên phải.
 
 Thử cục bộ bằng `npm run setup`, `npm run dev`, `npm test` và `npm run check`. Trên bản Worker dùng Wrangler ở thư mục `cloudflare/`. Áp dụng migration bằng `npx wrangler d1 migrations apply DB --local`, rồi chạy `npx wrangler dev --local --var ORDER_TEST_MODE:true`. Dùng cùng thư mục trạng thái Wrangler cho hai lệnh.
 
