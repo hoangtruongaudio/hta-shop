@@ -32,12 +32,23 @@ export function openLocalDatabase({ databasePath = defaultDatabasePath, migratio
       } catch (error) { sqlite.exec('ROLLBACK'); throw error; }
     }
     const adapter = {
+      async batch(statements) {
+        sqlite.exec('BEGIN IMMEDIATE');
+        try {
+          const results = statements.map(statement => statement.run());
+          sqlite.exec('COMMIT');
+          return results;
+        } catch (error) {
+          sqlite.exec('ROLLBACK');
+          throw error;
+        }
+      },
       prepare(sql) {
         const statement = sqlite.prepare(sql);
         return { bind(...parameters) { return {
           async first() { return statement.get(...parameters) || null; },
           async all() { return { results: statement.all(...parameters) }; },
-          async run() { const result = statement.run(...parameters); return { meta: { changes: Number(result.changes) } }; }
+          run() { const result = statement.run(...parameters); return { meta: { changes: Number(result.changes) } }; }
         }; } };
       }
     };

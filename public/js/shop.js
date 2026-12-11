@@ -65,6 +65,18 @@
       if (active.available!==false && event.target.closest('[data-buy-now]')) add(active, true);
       if (event.target.closest('[data-open-cart]')) { $('shop-toast').hidden = true; openCart(); }
     });
+    hta.addChatProduct = async (id, knownPrice, checkout) => {
+      if (submitting) throw new Error('Đơn hàng đang được xử lý.');
+      const response = await fetch('/api/catalog', {signal:AbortSignal.timeout(6000)});
+      if (!response.ok) throw new Error('Chưa tải được giá hiện tại.');
+      const catalog = await response.json();
+      const latest = catalog.products.find(product => product.id === id);
+      if (!latest || latest.available === false) throw new Error('Mẫu này đã tạm ngừng nhận đơn.');
+      if (latest.price !== knownPrice) throw new Error('Giá vừa thay đổi. Hãy mở trang sản phẩm để xem và xác nhận giá mới.');
+      if (!products.has(id)) products.set(id,latest); else Object.assign(products.get(id),latest);
+      Object.assign(hta.store,catalog.store);
+      add(products.get(id),checkout);
+    };
     $('cart-toggle').addEventListener('click', () => openCart());
     $('cart-close').addEventListener('click', closeCart);
     $('cart-continue').addEventListener('click', closeCart);

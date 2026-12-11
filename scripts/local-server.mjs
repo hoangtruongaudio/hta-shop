@@ -1,3 +1,4 @@
+import { purgeChats } from '../server/chatbot-store.mjs';
 import http from 'node:http';
 import { createReadStream, existsSync, copyFileSync, readFileSync } from 'node:fs';
 import { stat, realpath } from 'node:fs/promises';
@@ -27,10 +28,12 @@ export function createLocalServer({ databasePath, env, fetchImpl = fetch } = {})
   const database = openLocalDatabase(databasePath ? { databasePath } : {});
   const auth = localAdmin(path.dirname(database.databasePath === ':memory:' ? path.join(root,'.data','orders.sqlite') : database.databasePath));
   const settings = () => ({ HTA_SETTINGS_KEY: auth.secret, ...(env || localSettings()) });
-  let retrying = false;
+  let retrying = false, nextChatCleanup = 0;
   const retryTimer = setInterval(async () => {
     if (retrying) return; retrying = true;
-    try { await retryNotifications({ db: database.db, orders:database.orders, env:await runtimeEnv(database.db,settings()), fetchImpl }); } catch {} finally { retrying=false; }
+    try { await retryNotifications({ db: database.db, orders:database.orders, env:await runtimeEnv(database.db,settings()), fetchImpl });
+      if (Date.now() >= nextChatCleanup) { await purgeChats(database.db); nextChatCleanup = Date.now() + 900000; }
+    } catch {} finally { retrying=false; }
   }, 30000); retryTimer.unref();
   const server = http.createServer(async (req, res) => {
     try {

@@ -15,6 +15,13 @@
       "when": 1795440399098,
       "tag": "0001_safe_paper_doll",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797001986087,
+      "tag": "0002_hta_chat",
+      "breakpoints": true
     }
   ]
 }

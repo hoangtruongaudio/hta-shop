@@ -4,6 +4,8 @@
   "main": "worker.mjs",
   "compatibility_date": "2026-05-15",
   "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["*/15 * * * *"] },
   "assets": {
     "directory": "../public",
     "binding": "ASSETS",
@@ -17,5 +19,5 @@
   }],
   "r2_buckets": [{"binding":"PRODUCT_VIDEOS","bucket_name":"hta-shop-videos"}],
   "rules": [{"type":"Text","globs":["**/*.html"],"fallthrough":true}],
-  "vars": {"ORDER_TEST_MODE":"false","HTA_PUBLIC_INDEXING":"false"}
+  "vars": {"ORDER_TEST_MODE":"false","HTA_PUBLIC_INDEXING":"false","HTA_CHAT_AI_ALLOWED":"false"}
 }
