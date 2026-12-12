@@ -1,98 +1,132 @@
-const stills = '/assets/products/ap3/details/';
-const studio = '/assets/products/ap3/lifestyle-';
-
-const stories = [
-  {
-    title: 'Thoáng tai với thiết kế mở',
-    text: 'Air 3 không dùng nút silicone. Đây là lựa chọn phù hợp nếu bạn thích kiểu đeo mở để nghe nhạc, podcast hoặc xem video hằng ngày. Tai nghe ôm vừa đến đâu còn tùy hình dáng tai của bạn.',
-    alt: 'Cận cảnh đầu tai nghe trái Air 3 với hai vùng lưới sẫm màu',
-    caption: 'Cắt từ hình mẫu Air 3. Vị trí mic chưa được xác minh từ ảnh này.',
-    file: 'grille', width: 410, height: 392
-  },
-  {
-    title: 'Tháo tai khi cần trò chuyện',
-    text: 'Khi có người hỏi chuyện, cảm biến tháo tai giúp tạm dừng nhạc mà bạn không phải tìm điện thoại. Air 3 cũng hỗ trợ thao tác cảm ứng trên tai nghe. Tổ hợp chạm cụ thể cần đối chiếu với hướng dẫn của phiên bản bạn nhận.',
-    alt: 'Một tai Air 3 nhìn chéo từ phía trước, thấy rõ đầu tai và thân ngắn',
-    caption: 'Hình mẫu nhìn chéo. Ảnh không đánh dấu vùng điều khiển.',
-    file: 'stem', width: 448, height: 532
-  },
-  {
-    title: 'Từ phát nhạc đến nhận cuộc gọi',
-    text: 'Bluetooth 5.3 theo danh mục giúp Air 3 kết nối với thiết bị tương thích. Mic hỗ trợ ENC giúp giảm tiếng nền trong tín hiệu gửi đi khi gọi. Air 3 không có ANC để giảm tiếng ồn bạn nghe thấy. Nếu bạn cần khử ồn khi nghe mà vẫn thích kiểu đeo mở, có thể cân nhắc Air 4 ANC.',
-    alt: 'Tai nghe Air 3 và hộp mở trên bàn, cạnh một thiết bị điện tử trong bối cảnh studio',
-    caption: 'Ảnh bối cảnh minh họa có sẵn.',
-    context: true
-  },
-  {
-    title: 'Mở hộp, kiểm tra kết nối và mức pin',
-    text: 'Lần đầu, hãy ghép đôi trong cài đặt Bluetooth. Điện thoại và máy tính cần hỗ trợ âm thanh Bluetooth. Popup hoặc phần trăm pin trên iOS và Android phụ thuộc thiết bị, hệ điều hành và phiên bản tai nghe. Mức pin hiển thị cho biết dung lượng còn lại, không quy đổi trực tiếp thành số giờ nghe.',
-    alt: 'Cận cảnh hộp Air 3 mở nắp, thấy hai hốc đặt tai nghe và đèn báo phía trước',
-    caption: 'Hình mẫu hộp sạc từ phía trước.',
-    file: 'case', width: 900, height: 716
-  },
-  {
-    title: 'Cất tai nghe giữa các lần sử dụng',
-    text: 'Đặt lại hai tai vào đúng hốc trong hộp để cất và sạc giữa các lần nghe. Hiện chưa có kết quả đo có ngày và điều kiện thử cho thời lượng nghe, đàm thoại hoặc tổng thời gian dùng cùng hộp. Nếu bạn cần dùng liên tục trong thời gian dài, đây là thông tin nên xác nhận trước khi chọn.',
-    alt: 'Cận cảnh phần khớp nối giữa nắp và thân hộp Air 3 trên hình mẫu',
-    caption: 'Ảnh cắt vùng khớp nắp. Chưa có ảnh góc sau hoặc cổng sạc theo lô.',
-    file: 'hinge', width: 560, height: 252
-  }
+const assets='/assets/products/ap3/details/';
+const features = [
+  {id:'ap3-sound',icon:'audio',label:'Âm thanh',title:'Đắm mình trong từng giai điệu.',
+    text:'Bật playlist, nghe podcast hoặc xem một tập phim trong giờ nghỉ. Kiểu đeo mở của Air 3 phù hợp nếu bạn thích nghe hằng ngày mà không dùng nút silicone.',
+    alt:'Minh họa sóng âm tỏa hai phía của biểu tượng tai nghe.'},
+  {id:'ap3-gaming',icon:'game',label:'Gaming và kết nối',title:'Bắt nhịp từng khoảnh khắc.',
+    text:'Bluetooth 5.3 theo danh mục giúp bạn ghép đôi với điện thoại tương thích. Khi chơi game, âm thanh có thể theo sát hình ảnh khác nhau tùy máy và trò chơi. Nếu bạn thường chơi game cần phản xạ theo tiếng động, hãy thử trên chính thiết bị sẽ dùng.',
+    alt:'Minh họa một trò chơi trên màn hình điện thoại. Hình không biểu thị số đo độ trễ.'},
+  {id:'ap3-sensor',photo:'stem',label:'Cảm biến tháo tai',title:'Tháo tai. Nhạc tự dừng.',
+    text:'Khi cần dừng nghe để trò chuyện, bạn có thể tháo tai nghe thay vì tìm nút tạm dừng trên điện thoại. Cảm biến tháo tai được ghi trong danh mục Air 3.',
+    alt:'Một tai Air 3 nhìn chéo, thấy phần đầu và thân tai nghe trên ảnh mẫu.',
+    caption:'Cận cảnh từ ảnh mẫu Air 3. Ảnh không đánh dấu vị trí cảm biến.'},
+  {id:'product-popup',icon:'popup',label:'Popup và quản lý tai nghe',title:'Mở hộp. Sẵn sàng kết nối.',
+    text:'Ghép đôi lần đầu trong cài đặt Bluetooth. Air 3 có tiện ích popup và đổi tên theo danh mục. Trên thiết bị hỗ trợ, popup giúp nhận ra tai nghe khi mở hộp và xem phần trăm pin. Giao diện, cách đổi tên và mức pin hiển thị có thể khác theo điện thoại, hệ điều hành và phiên bản tai nghe.',
+    alt:'Minh họa thẻ kết nối Bluetooth và biểu tượng pin, không dùng giao diện của một hệ điều hành.'},
+  {id:'product-mic',icon:'mic',label:'Đàm thoại',title:'Trò chuyện thuận tiện hơn.',
+    text:'Bạn có thể nhận cuộc gọi ngay khi đang đeo tai nghe. Mic hỗ trợ ENC theo danh mục, giúp giảm tiếng nền trong tín hiệu gửi tới người nghe. ANC là tính năng khác, dùng để giảm tiếng ồn môi trường mà bạn nghe thấy.',
+    alt:'Sơ đồ micro và các vạch sóng âm minh họa cuộc gọi. Đây không phải sơ đồ linh kiện hay kết quả đo.'},
+  {id:'ap3-controls',icon:'touch',label:'Điều khiển cảm ứng',title:'Mọi thao tác trong tầm tay.',
+    text:'Air 3 hỗ trợ điều khiển trực tiếp bằng cảm ứng, thuận tiện khi điện thoại đang ở trong túi. Khi nhận tai nghe, hãy đối chiếu hướng dẫn của phiên bản mình dùng để biết từng thao tác chạm.',
+    alt:'Sơ đồ ngón tay chạm vào một điểm minh họa. Sơ đồ không chỉ vị trí hoặc tổ hợp chạm trên Air 3.'},
+  {id:'ap3-battery',photo:'case',label:'Pin và sạc',title:'Thêm thời gian cho điều bạn yêu thích.',
+    text:'Đặt lại hai tai vào đúng hốc trong hộp để sạc giữa các lần nghe. Thời lượng thực tế phụ thuộc vào âm lượng, tỷ lệ nghe nhạc và gọi điện, cùng điều kiện sử dụng.',
+    alt:'Hộp Air 3 mở nắp, thấy hai hốc đặt tai nghe và đèn báo.',
+    caption:'Hình mẫu hộp sạc từ phía trước.'},
+  {id:'ap3-compatibility',icon:'devices',label:'Khả năng tương thích',title:'Kết nối với thiết bị bạn yêu thích.',
+    text:'Với iPhone (iOS) hoặc Android, hãy kiểm tra Air 3 trong danh sách thiết bị Bluetooth. Để dùng với máy tính, máy cần hỗ trợ âm thanh Bluetooth. Ghép đôi để nghe và các tiện ích như popup, hiển thị pin hoặc dùng mic là những khả năng riêng, tùy thiết bị và phần mềm.',
+    alt:'Hai điện thoại nối bằng biểu tượng Bluetooth, minh họa ghép đôi với thiết bị tương thích.'}
 ];
 
-const element = (tag,className,text) => {
+const element = (tag, className='', text='') => {
   const node=document.createElement(tag);
   if (className) node.className=className;
   if (text) node.textContent=text;
   return node;
 };
 
-function sources(story) {
-  if (story.context) return {src:studio+'640.webp',srcset:`${studio}640.webp 640w, ${studio}1024.webp 1024w`,width:1024,height:683};
-  const largeWidth=Math.min(story.width,680);
-  return {
-    src:stills+story.file+'-360.webp',
-    srcset:`${stills}${story.file}-360.webp 360w, ${stills}${story.file}-680.webp ${largeWidth}w`,
-    width:story.width,height:story.height
-  };
+function diagram(icon, alt) {
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 360 190');
+  svg.setAttribute('role','img');
+  svg.setAttribute('aria-label',alt);
+  const use=document.createElementNS(ns,'use');
+  use.setAttribute('href',`${assets}features.svg#${icon}`);
+  svg.append(use);
+  return svg;
 }
 
-function link(href,text) {
-  const anchor=element('a','pd-ap3-link',text);
-  anchor.href=href;
-  return anchor;
+function photo(src, alt, sizes='(max-width: 760px) 88vw, 500px') {
+  return Object.assign(element('img'),{loading:'lazy',decoding:'async',alt,sizes,src});
 }
 
-export function renderAir3Details(section,showPhoto) {
-  const header=element('header','pd-ap3-heading');
-  header.append(element('p','eyebrow','AIR 3'),element('h2','','Nhìn gần hơn. Hiểu rõ hơn.'),
-    element('p','pd-body','Xem từng chi tiết để biết Air 3 có hợp với cách bạn đeo, nghe và gọi điện mỗi ngày.'));
-  section.append(header);
-
-  const rows=element('div','pd-ap3-rows');
-  for (const story of stories) {
-    const row=element('article','pd-ap3-row');
-    const figure=element('figure','pd-ap3-figure'), zoom=element('button','pd-ap3-zoom'), img=element('img');
-    const {src,srcset,width,height}=sources(story);
-    Object.assign(img,{loading:'lazy',decoding:'async',width,height,alt:story.alt,
-      sizes:'(max-width: 760px) 88vw, (max-width: 1300px) 43vw, 525px',srcset,src});
+function featureFigure(story, product, showPhoto) {
+  const figure=element('figure','pd-ap3-figure');
+  if (story.id==='product-popup' && product.popupPhoto) {
+    figure.append(photo(product.popupPhoto,'Ảnh popup Air 3 do Hoàng Trường Audio cung cấp'),
+      element('figcaption','','Ảnh do cửa hàng cung cấp. Giao diện tùy điện thoại và phiên bản.'));
+  } else if (story.photo) {
+    const stem=story.photo==='stem';
+    const width=stem?448:680, height=stem?532:541;
+    const large=`${assets}${story.photo}-680.webp`;
+    const small=`${assets}${story.photo}-360.webp`;
+    const zoom=element('button','pd-ap3-zoom');
     zoom.type='button';
     zoom.setAttribute('aria-label','Phóng lớn: '+story.alt);
-    const zoomCue=element('span','pd-ap3-zoom-cue','Phóng lớn +');
-    zoomCue.setAttribute('aria-hidden','true');
-    zoom.append(img,zoomCue);
-    const full=story.context?studio+'1536.webp':stills+story.file+'-680.webp';
-    zoom.addEventListener('click',()=>showPhoto(full,story.alt,story.caption));
+    const img=Object.assign(photo(small,story.alt),{width,height,srcset:`${small} 360w, ${large} ${width}w`});
+    const cue=element('span','pd-ap3-zoom-cue','Phóng lớn +');
+    cue.setAttribute('aria-hidden','true');
+    zoom.append(img,cue);
+    zoom.addEventListener('click',()=>showPhoto(large,story.alt,story.caption));
     figure.append(zoom,element('figcaption','',story.caption));
+  } else {
+    const frame=element('div','pd-ap3-diagram');
+    frame.append(diagram(story.icon,story.alt));
+    figure.append(frame,element('figcaption','','Minh họa tính năng.'));
+  }
+  return figure;
+}
 
+function addEvidence(copy, id, product) {
+  if (id==='product-mic' && product.micAudioUrl && product.micTestNotes) {
+    const clip=Object.assign(element('audio'),{controls:true,preload:'none',src:product.micAudioUrl});
+    clip.setAttribute('aria-label','Bản thu thử mic Air 3');
+    copy.append(clip,element('p','pd-use-note',product.micTestNotes));
+  }
+  if (id==='ap3-battery') {
+    if (!product.batteryTestDate || !product.batteryConditions) {
+      copy.append(element('p','pd-use-note','Chưa có kết quả đo pin kèm ngày và điều kiện thử cho Air 3.'));
+      return;
+    }
+    const values=[['Nghe nhạc',product.batteryMusic],['Đàm thoại',product.batteryCalls],['Cùng hộp sạc',product.batteryCase]].filter(([,v])=>v);
+    if (!values.length) return;
+    const facts=element('dl','pd-battery-facts');
+    for(const [label,value] of values) {
+      const row=element('div');
+      row.append(element('dt','',label),element('dd','',value));
+      facts.append(row);
+    }
+    copy.append(facts,element('p','pd-use-note',`Đo ngày ${product.batteryTestDate}. ${product.batteryConditions}`));
+  }
+}
+
+export function renderAir3Details(section, product, showPhoto, viewportVideo) {
+  const header=element('header','pd-ap3-heading');
+  header.append(element('p','eyebrow','AIR 3'),element('h2','','Tính năng theo cách bạn dùng.'),
+    element('p','pd-body','Từ lúc ghép đôi, nghe và gọi cho tới khi cất tai nghe vào hộp.'));
+  const rows=element('div','pd-ap3-rows');
+  for (const story of features) {
+    const row=element('article','pd-ap3-row');
+    row.id=story.id;
     const copy=element('div','pd-ap3-copy');
-    copy.append(element('h3','',story.title),element('p','pd-body',story.text));
-    row.append(figure,copy);
+    copy.append(element('p','eyebrow',story.label),element('h3','',story.title),element('p','pd-body',story.text));
+    addEvidence(copy,story.id,product);
+    row.append(featureFigure(story,product,showPhoto),copy);
     rows.append(row);
   }
-  section.append(rows);
-  const support=element('aside','pd-ap3-support');
-  support.append(element('h3','','Hỗ trợ sau khi mua'),
-    element('p','pd-body','Air 3 được bảo hành 12 tháng. Lỗi sản xuất được hỗ trợ 1 đổi 1 trong 6 tháng theo điều kiện bảo hành. Bạn có thể liên hệ để được hướng dẫn ghép đôi, thao tác và đối chiếu bằng mã đơn.'),
-    link('/chinh-sach/bao-hanh','Xem điều kiện bảo hành'));
-  section.append(support);
+  section.replaceChildren(header,rows);
+  if (product.realPhoto || product.videoUrl) {
+    const media=element('section','pd-ap3-support');
+    media.id='product-video';
+    media.append(element('h3','','Hình ảnh và video do cửa hàng cung cấp'));
+    if(product.realPhoto) media.append(photo(product.realPhoto,'Ảnh thực tế Air 3 do Hoàng Trường Audio cung cấp'));
+    if(product.videoUrl) {
+      const video=Object.assign(element('video','pd-product-video'),{controls:true,preload:'none',playsInline:true,src:product.videoUrl});
+      if(product.realPhoto) video.poster=product.realPhoto;
+      viewportVideo(video);
+      media.append(video);
+    }
+    section.append(media);
+  }
 }

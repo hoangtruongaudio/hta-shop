@@ -15,28 +15,56 @@
       gallery.showModal();
     }
 
-    function addAir3Details(fragment) {
+    function setQuickLinks(prepare = async () => {}) {
+      const quickLinks = document.getElementById('detail-tags');
+      quickLinks.replaceChildren(...[['Popup & xem pin','product-popup'],['Mic & thời lượng pin','product-mic']].map(([label,id]) => {
+        const button = node('button','',label);
+        button.type = 'button';
+        button.addEventListener('click', async () => {
+          await prepare();
+          document.getElementById(id)?.scrollIntoView({
+            behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'
+          });
+        });
+        return button;
+      }));
+    }
+
+    function air3Description(product) {
       const section = node('section','pd-ap3-detail');
-      section.setAttribute('aria-label','Chi tiết và trải nghiệm Air 3');
-      fragment.append(section);
-      const load = async () => {
-        try {
-          const { renderAir3Details } = await import('./ap3-detail.js?v=1');
-          if (section.isConnected) renderAir3Details(section,showPhoto);
-        } catch {
-          section.remove();
-        }
+      section.setAttribute('aria-label','Tính năng Air 3');
+      section.id='product-essentials';
+      root.replaceChildren(section);
+      let loading;
+      const load = () => {
+        air3Observer?.disconnect();
+        return loading ??= import('./ap3-detail.js?v=2').then(({renderAir3Details}) => {
+          if (section.isConnected) renderAir3Details(section,product,showPhoto,viewportVideo);
+        }).catch(() => {
+          if (section.isConnected) render(product,true);
+        });
       };
+      setQuickLinks(load);
       if (!('IntersectionObserver' in window)) {
-        queueMicrotask(load);
+        load();
         return;
       }
-      air3Observer = new IntersectionObserver((entries,observer) => {
-        if (!section.isConnected || !entries.some(entry => entry.isIntersecting)) return;
-        observer.disconnect();
-        load();
-      }, { root:document.getElementById('detail'),rootMargin:'0px 0px 450px' });
+      air3Observer = new IntersectionObserver(entries => {
+        if (section.isConnected && entries.some(entry => entry.isIntersecting)) load();
+      }, { root:document.getElementById('detail'),rootMargin:'0px 0px 60px' });
       air3Observer.observe(section);
+    }
+
+    function renderFaq(d) {
+      const faqHeading = node('div', 'pd-faq-heading');
+      faqHeading.append(small('TRƯỚC KHI BẠN CHỌN'), title(['Hỏi đáp thường gặp.']));
+      const faqList = node('div', 'pd-faq-list');
+      for (const faq of d.faqs) {
+        const entry = node('details');
+        entry.append(node('summary', '', faq.question), node('p', '', faq.answer));
+        faqList.append(entry);
+      }
+      faqRoot.replaceChildren(faqHeading, faqList);
     }
 
     let videoCleanups=[];
@@ -55,10 +83,15 @@
       video.addEventListener('pause',onPause);video.addEventListener('play',onPlay);video.addEventListener('ended',onEnd);document.addEventListener('visibilitychange',update);observer.observe(video);
       videoCleanups.push(()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',update);video.removeEventListener('pause',onPause);video.removeEventListener('play',onPlay);video.removeEventListener('ended',onEnd);pause();});
     }
-    function render(product) {
+    function render(product, useLegacyDescription = false) {
       air3Observer?.disconnect();
       stopVideos();
       const d = product.details, fragment = document.createDocumentFragment();
+      if (product.id === 'ap3' && !useLegacyDescription) {
+        air3Description(product);
+        renderFaq(d);
+        return;
+      }
       if(product.custom){
         const block=node('section','pd-real-media');block.append(small('CHI TIẾT SẢN PHẨM'),title([product.name]),image(product.realPhoto||product.media.product,product.name),node('p','custom-description',product.description));
         const frame=node('section','pd-real-media');frame.append(title(['Video sản phẩm.']));
@@ -192,18 +225,9 @@
         empty.append(node('span','pd-video-frame-mark','▷'),node('span','','Video sản phẩm'),node('small','','Chưa có video'));actual.append(empty);
       }
       fragment.insertBefore(actual, everyday.nextSibling);
-      if (product.id === 'ap3') addAir3Details(fragment);
       root.replaceChildren(fragment);
-      const quickLinks = document.getElementById('detail-tags');
-      quickLinks.replaceChildren(...[['Popup & xem pin','product-popup'],['Mic & thời lượng pin','product-mic']].map(([label,id])=>{
-        const button=node('button','',label); button.type='button';
-        button.addEventListener('click',()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})); return button;
-      }));
-
-      const faqHeading = node('div', 'pd-faq-heading'); faqHeading.append(small('TRƯỚC KHI BẠN CHỌN'), title(['Hỏi đáp thường gặp.']));
-      const faqList = node('div', 'pd-faq-list');
-      d.faqs.forEach((faq) => { const entry = node('details'); entry.append(node('summary', '', faq.question), node('p', '', faq.answer)); faqList.append(entry); });
-      faqRoot.replaceChildren(faqHeading, faqList);
+      setQuickLinks();
+      renderFaq(d);
     }
     document.addEventListener('hta:home',stopVideos);
     document.addEventListener('hta:product', (event) => render(event.detail.product));

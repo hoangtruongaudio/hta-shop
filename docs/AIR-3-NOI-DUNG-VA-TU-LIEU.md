@@ -1,5 +1,7 @@
 # Air 3 · Nội dung và tư liệu xem trước
 
+> Ghi nhận đợt chỉnh ảnh cận cảnh. Xem [bản mô tả tính năng đang duyệt](AIR-3-TINH-NANG.md) để biết nội dung hiện tại của preview.
+
 Bản chỉnh làm trên nhánh `feature/ap3-content-preview` từ `main` tại `c83abef`. Phần bổ sung nằm cuối `#detail-story`, dưới các khối mô tả hiện có của Air 3. Nền, header, footer, menu, Hero, atlas, chuyển động và giá/COD lấy nguyên từ bản đang bán. Bốn mẫu còn lại đang ở bước khảo sát.
 
 ## Khảo sát danh mục
