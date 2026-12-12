@@ -6,6 +6,39 @@
     const image = (src, alt, className = '') => { const e = node('img', className); e.src = src; e.alt = alt; e.loading = 'lazy'; e.decoding = 'async'; e.width = src.includes('product.webp') ? 1254 : 1536; e.height = src.includes('product.webp') ? 1254 : 1024; if(src.includes('lifestyle-1536.webp')) { e.srcset = [640,1024,1536].map(w=>`${src.replace('1536',w)} ${w}w`).join(','); e.sizes='(max-width:760px) 100vw, 80vw'; } return e; };
     const title = (lines, className = '') => { const e = node('h2', className); lines.forEach((line, i) => { if (i) e.append(document.createElement('br')); e.append(document.createTextNode(line)); }); return e; };
     const small = (text) => node('p', 'eyebrow', text);
+    let air3Observer;
+    function showPhoto(src, alt, caption = alt) {
+      const current = document.getElementById('gallery-image');
+      current.src = src;
+      current.alt = alt;
+      document.getElementById('gallery-caption').textContent = caption;
+      gallery.showModal();
+    }
+
+    function addAir3Details(fragment) {
+      const section = node('section','pd-ap3-detail');
+      section.setAttribute('aria-label','Chi tiết và trải nghiệm Air 3');
+      fragment.append(section);
+      const load = async () => {
+        try {
+          const { renderAir3Details } = await import('./ap3-detail.js?v=1');
+          if (section.isConnected) renderAir3Details(section,showPhoto);
+        } catch {
+          section.remove();
+        }
+      };
+      if (!('IntersectionObserver' in window)) {
+        queueMicrotask(load);
+        return;
+      }
+      air3Observer = new IntersectionObserver((entries,observer) => {
+        if (!section.isConnected || !entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        load();
+      }, { root:document.getElementById('detail'),rootMargin:'0px 0px 450px' });
+      air3Observer.observe(section);
+    }
+
     let videoCleanups=[];
     function stopVideos(){videoCleanups.forEach(clean=>clean());videoCleanups=[];root.querySelectorAll('audio,video').forEach(media=>media.pause());}
     function viewportVideo(video){
@@ -23,6 +56,7 @@
       videoCleanups.push(()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',update);video.removeEventListener('pause',onPause);video.removeEventListener('play',onPlay);video.removeEventListener('ended',onEnd);pause();});
     }
     function render(product) {
+      air3Observer?.disconnect();
       stopVideos();
       const d = product.details, fragment = document.createDocumentFragment();
       if(product.custom){
@@ -138,10 +172,7 @@
       pictures.forEach((picture, index) => {
         const button = node('button', `pd-gallery-photo pd-gallery-photo-${index}`); button.type = 'button'; button.setAttribute('aria-label', `Xem ảnh lớn: ${picture.alt}`);
         button.append(image(picture.src, picture.alt), node('span', 'pd-gallery-zoom', 'Phóng lớn +'));
-        button.addEventListener('click', () => {
-          document.getElementById('gallery-image').src = picture.src; document.getElementById('gallery-image').alt = picture.alt;
-          document.getElementById('gallery-caption').textContent = picture.alt; gallery.showModal();
-        }); grid.append(button);
+        button.addEventListener('click', () => showPhoto(picture.src,picture.alt)); grid.append(button);
       });
       const galleryNote = node('p', 'pd-media-note', 'Hình minh họa thiết kế. ');
       const realMediaContact = node('button', 'pd-real-media-link', 'Nhắn shop để xem ảnh, video thực tế');
@@ -161,6 +192,7 @@
         empty.append(node('span','pd-video-frame-mark','▷'),node('span','','Video sản phẩm'),node('small','','Chưa có video'));actual.append(empty);
       }
       fragment.insertBefore(actual, everyday.nextSibling);
+      if (product.id === 'ap3') addAir3Details(fragment);
       root.replaceChildren(fragment);
       const quickLinks = document.getElementById('detail-tags');
       quickLinks.replaceChildren(...[['Popup & xem pin','product-popup'],['Mic & thời lượng pin','product-mic']].map(([label,id])=>{
