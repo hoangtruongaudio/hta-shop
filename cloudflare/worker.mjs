@@ -10,6 +10,7 @@ import template from '../templates/storefront.html';
 import adminTemplate from './admin.html';
 
 const encoder=new TextEncoder();
+const LOGIN_WINDOW_MS=60_000;
 async function sign(text,secret){
   const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   return [...new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode(text)))].map(n=>n.toString(16).padStart(2,'0')).join('');
@@ -18,10 +19,12 @@ async function login(request,ctx){
   if(!mutationAllowed(request))return json({ok:false,message:'Yêu cầu khác nguồn bị từ chối.'},403);
   const password=ctx.env.HTA_ADMIN_PASSWORD;
   if(typeof password!=='string'||password.length<16||!ctx.localAuth)return json({ok:false,message:'Chủ shop cần thêm HTA_ADMIN_PASSWORD (ít nhất 16 ký tự) và HTA_SETTINGS_KEY (ít nhất 32 ký tự) trong Cloudflare Secrets.'},503);
-  if(!await rateLimit(ctx.db,'login',ctx.clientKey,5))return json({ok:false,message:'Thử lại sau 10 phút.'},429);
   if(!request.headers.get('content-type')?.includes('application/json'))return json({ok:false},415);
   let input;try{input=await request.json();}catch{return json({ok:false,message:'Nội dung chưa hợp lệ.'},400);}
-  if(typeof input.password!=='string'||input.password.length>1024)return json({ok:false,message:'Mật khẩu chưa đúng.'},401);
+  if(typeof input?.password!=='string'||!input.password||input.password.length>1024)return json({ok:false,message:'Mật khẩu chưa đúng.'},401);
+  if(!await rateLimit(ctx.db,'admin-login-minute',ctx.clientKey,5,LOGIN_WINDOW_MS)){
+    return json({ok:false,message:'Đã quá số lần thử. Vui lòng thử lại sau tối đa 1 phút.'},429);
+  }
   const a=await hash(input.password),b=await hash(password);let mismatch=0;for(let i=0;i<a.length;i++)mismatch|=a.charCodeAt(i)^b.charCodeAt(i);
   if(mismatch)return json({ok:false,message:'Mật khẩu chưa đúng.'},401);
   const value=`${Date.now()+8*3600000}.${crypto.randomUUID()}`;
