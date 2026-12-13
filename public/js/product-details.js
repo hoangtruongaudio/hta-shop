@@ -6,6 +6,71 @@
     const image = (src, alt, className = '') => { const e = node('img', className); e.src = src; e.alt = alt; e.loading = 'lazy'; e.decoding = 'async'; e.width = src.includes('product.webp') ? 1254 : 1536; e.height = src.includes('product.webp') ? 1254 : 1024; if(src.includes('lifestyle-1536.webp')) { e.srcset = [640,1024,1536].map(w=>`${src.replace('1536',w)} ${w}w`).join(','); e.sizes='(max-width:760px) 100vw, 80vw'; } return e; };
     const title = (lines, className = '') => { const e = node('h2', className); lines.forEach((line, i) => { if (i) e.append(document.createElement('br')); e.append(document.createTextNode(line)); }); return e; };
     const small = (text) => node('p', 'eyebrow', text);
+    const featuredProducts = new Set(['ap3','ap2','ap4-anc','pro2','pro2-anc']);
+    let featureObserver;
+    function showPhoto(src, alt, caption = alt) {
+      const current = document.getElementById('gallery-image');
+      current.src = src;
+      current.alt = alt;
+      document.getElementById('gallery-caption').textContent = caption;
+      gallery.showModal();
+    }
+
+    function setQuickLinks(prepare = async () => {}) {
+      const quickLinks = document.getElementById('detail-tags');
+      quickLinks.replaceChildren(...[['Popup & xem pin','product-popup'],['Mic & thời lượng pin','product-mic']].map(([label,id]) => {
+        const button = node('button','',label);
+        button.type = 'button';
+        button.addEventListener('click', async () => {
+          await prepare();
+          document.getElementById(id)?.scrollIntoView({
+            behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start'
+          });
+        });
+        return button;
+      }));
+    }
+
+    function featureDescription(product) {
+      const section = node('section','pd-ap3-detail');
+      section.setAttribute('aria-label',`Tính năng ${product.name}`);
+      section.id='product-essentials';
+      root.replaceChildren(section);
+      let loading;
+      const load = () => {
+        featureObserver?.disconnect();
+        return loading ??= Promise.all([
+          import('./ap3-detail.js?v=3'),
+          product.id==='ap3' ? undefined : import('./product-feature-stories.js?v=1')
+        ]).then(([{renderProductFeatures}, content]) => {
+          if (section.isConnected) renderProductFeatures(section,product,showPhoto,viewportVideo,content?.productFeatureStories[product.id]);
+        }).catch(() => {
+          if (section.isConnected) render(product,true);
+        });
+      };
+      setQuickLinks(load);
+      if (!('IntersectionObserver' in window)) {
+        load();
+        return;
+      }
+      featureObserver = new IntersectionObserver(entries => {
+        if (section.isConnected && entries.some(entry => entry.isIntersecting)) load();
+      }, { root:document.getElementById('detail'),rootMargin:'0px 0px 60px' });
+      featureObserver.observe(section);
+    }
+
+    function renderFaq(d) {
+      const faqHeading = node('div', 'pd-faq-heading');
+      faqHeading.append(small('TRƯỚC KHI BẠN CHỌN'), title(['Hỏi đáp thường gặp.']));
+      const faqList = node('div', 'pd-faq-list');
+      for (const faq of d.faqs) {
+        const entry = node('details');
+        entry.append(node('summary', '', faq.question), node('p', '', faq.answer));
+        faqList.append(entry);
+      }
+      faqRoot.replaceChildren(faqHeading, faqList);
+    }
+
     let videoCleanups=[];
     function stopVideos(){videoCleanups.forEach(clean=>clean());videoCleanups=[];root.querySelectorAll('audio,video').forEach(media=>media.pause());}
     function viewportVideo(video){
@@ -22,9 +87,15 @@
       video.addEventListener('pause',onPause);video.addEventListener('play',onPlay);video.addEventListener('ended',onEnd);document.addEventListener('visibilitychange',update);observer.observe(video);
       videoCleanups.push(()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',update);video.removeEventListener('pause',onPause);video.removeEventListener('play',onPlay);video.removeEventListener('ended',onEnd);pause();});
     }
-    function render(product) {
+    function render(product, useLegacyDescription = false) {
+      featureObserver?.disconnect();
       stopVideos();
       const d = product.details, fragment = document.createDocumentFragment();
+      if (!product.custom && featuredProducts.has(product.id) && !useLegacyDescription) {
+        featureDescription(product);
+        renderFaq(d);
+        return;
+      }
       if(product.custom){
         const block=node('section','pd-real-media');block.append(small('CHI TIẾT SẢN PHẨM'),title([product.name]),image(product.realPhoto||product.media.product,product.name),node('p','custom-description',product.description));
         const frame=node('section','pd-real-media');frame.append(title(['Video sản phẩm.']));
@@ -138,10 +209,7 @@
       pictures.forEach((picture, index) => {
         const button = node('button', `pd-gallery-photo pd-gallery-photo-${index}`); button.type = 'button'; button.setAttribute('aria-label', `Xem ảnh lớn: ${picture.alt}`);
         button.append(image(picture.src, picture.alt), node('span', 'pd-gallery-zoom', 'Phóng lớn +'));
-        button.addEventListener('click', () => {
-          document.getElementById('gallery-image').src = picture.src; document.getElementById('gallery-image').alt = picture.alt;
-          document.getElementById('gallery-caption').textContent = picture.alt; gallery.showModal();
-        }); grid.append(button);
+        button.addEventListener('click', () => showPhoto(picture.src,picture.alt)); grid.append(button);
       });
       const galleryNote = node('p', 'pd-media-note', 'Hình minh họa thiết kế. ');
       const realMediaContact = node('button', 'pd-real-media-link', 'Nhắn shop để xem ảnh, video thực tế');
@@ -162,16 +230,8 @@
       }
       fragment.insertBefore(actual, everyday.nextSibling);
       root.replaceChildren(fragment);
-      const quickLinks = document.getElementById('detail-tags');
-      quickLinks.replaceChildren(...[['Popup & xem pin','product-popup'],['Mic & thời lượng pin','product-mic']].map(([label,id])=>{
-        const button=node('button','',label); button.type='button';
-        button.addEventListener('click',()=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})); return button;
-      }));
-
-      const faqHeading = node('div', 'pd-faq-heading'); faqHeading.append(small('TRƯỚC KHI BẠN CHỌN'), title(['Hỏi đáp thường gặp.']));
-      const faqList = node('div', 'pd-faq-list');
-      d.faqs.forEach((faq) => { const entry = node('details'); entry.append(node('summary', '', faq.question), node('p', '', faq.answer)); faqList.append(entry); });
-      faqRoot.replaceChildren(faqHeading, faqList);
+      setQuickLinks();
+      renderFaq(d);
     }
     document.addEventListener('hta:home',stopVideos);
     document.addEventListener('hta:product', (event) => render(event.detail.product));
