@@ -42,7 +42,7 @@ function diagram(icon, alt) {
   svg.setAttribute('role','img');
   svg.setAttribute('aria-label',alt);
   const use=document.createElementNS(ns,'use');
-  use.setAttribute('href',`${assets}features.svg#${icon}`);
+  use.setAttribute('href',`${assets}features.svg?v=2#${icon}`);
   svg.append(use);
   return svg;
 }
@@ -54,22 +54,26 @@ function photo(src, alt, sizes='(max-width: 760px) 88vw, 500px') {
 function featureFigure(story, product, showPhoto) {
   const figure=element('figure','pd-ap3-figure');
   if (story.id==='product-popup' && product.popupPhoto) {
-    figure.append(photo(product.popupPhoto,'Ảnh popup Air 3 do Hoàng Trường Audio cung cấp'),
+    figure.append(photo(product.popupPhoto,`Ảnh popup ${product.name} do Hoàng Trường Audio cung cấp`),
       element('figcaption','','Ảnh do cửa hàng cung cấp. Giao diện tùy điện thoại và phiên bản.'));
-  } else if (story.photo) {
+  } else if (story.photo || story.lifestyle) {
     const stem=story.photo==='stem';
-    const width=stem?448:680, height=stem?532:541;
-    const large=`${assets}${story.photo}-680.webp`;
-    const small=`${assets}${story.photo}-360.webp`;
+    const base=story.lifestyle ? `/assets/products/${story.lifestyle}/lifestyle-` : `${assets}${story.photo}-`;
+    const smallWidth=story.lifestyle?640:360;
+    const width=story.lifestyle?1024:stem?448:680;
+    const height=story.lifestyle?683:stem?532:541;
+    const small=`${base}${smallWidth}.webp`, large=`${base}${story.lifestyle?1024:680}.webp`;
+    const full=story.lifestyle?`${base}1536.webp`:large;
+    const caption=story.caption ?? 'Ảnh bối cảnh minh họa kiểu dáng.';
     const zoom=element('button','pd-ap3-zoom');
     zoom.type='button';
     zoom.setAttribute('aria-label','Phóng lớn: '+story.alt);
-    const img=Object.assign(photo(small,story.alt),{width,height,srcset:`${small} 360w, ${large} ${width}w`});
+    const img=Object.assign(photo(small,story.alt),{width,height,srcset:`${small} ${smallWidth}w, ${large} ${width}w`});
     const cue=element('span','pd-ap3-zoom-cue','Phóng lớn +');
     cue.setAttribute('aria-hidden','true');
     zoom.append(img,cue);
-    zoom.addEventListener('click',()=>showPhoto(large,story.alt,story.caption));
-    figure.append(zoom,element('figcaption','',story.caption));
+    zoom.addEventListener('click',()=>showPhoto(full,story.alt,caption));
+    figure.append(zoom,element('figcaption','',caption));
   } else {
     const frame=element('div','pd-ap3-diagram');
     frame.append(diagram(story.icon,story.alt));
@@ -81,12 +85,12 @@ function featureFigure(story, product, showPhoto) {
 function addEvidence(copy, id, product) {
   if (id==='product-mic' && product.micAudioUrl && product.micTestNotes) {
     const clip=Object.assign(element('audio'),{controls:true,preload:'none',src:product.micAudioUrl});
-    clip.setAttribute('aria-label','Bản thu thử mic Air 3');
+    clip.setAttribute('aria-label',`Bản thu thử mic ${product.name}`);
     copy.append(clip,element('p','pd-use-note',product.micTestNotes));
   }
-  if (id==='ap3-battery') {
+  if (id==='ap3-battery' || id==='feature-battery') {
     if (!product.batteryTestDate || !product.batteryConditions) {
-      copy.append(element('p','pd-use-note','Chưa có kết quả đo pin kèm ngày và điều kiện thử cho Air 3.'));
+      copy.append(element('p','pd-use-note',`Chưa có kết quả đo pin kèm ngày và điều kiện thử cho ${product.name}.`));
       return;
     }
     const values=[['Nghe nhạc',product.batteryMusic],['Đàm thoại',product.batteryCalls],['Cùng hộp sạc',product.batteryCase]].filter(([,v])=>v);
@@ -101,12 +105,23 @@ function addEvidence(copy, id, product) {
   }
 }
 
-export function renderAir3Details(section, product, showPhoto, viewportVideo) {
+const air3 = {label:'AIR 3',intro:'Từ lúc ghép đôi, nghe và gọi cho tới khi cất tai nghe vào hộp.',stories:features};
+
+const mismatchedProMedia = new Set([
+  '/media/9d04fd64-3b35-4b70-9a78-09d2f9669ac2', // Generic AirPods Pro pairing artwork.
+  '/videos/0f94facb-9292-444e-af6b-c0f7665e0b49.mp4' // ZENZ ANC video.
+]);
+function reviewedMedia(url) {
+  return url && !mismatchedProMedia.has(new URL(url,document.baseURI).pathname) ? url : '';
+}
+
+export function renderProductFeatures(section, product, showPhoto, viewportVideo, profile=air3) {
+  if (product.id==='pro2-anc') product={...product,popupPhoto:reviewedMedia(product.popupPhoto),videoUrl:reviewedMedia(product.videoUrl)};
   const header=element('header','pd-ap3-heading');
-  header.append(element('p','eyebrow','AIR 3'),element('h2','','Tính năng theo cách bạn dùng.'),
-    element('p','pd-body','Từ lúc ghép đôi, nghe và gọi cho tới khi cất tai nghe vào hộp.'));
+  header.append(element('p','eyebrow',profile.label),element('h2','','Tính năng theo cách bạn dùng.'),
+    element('p','pd-body',profile.intro));
   const rows=element('div','pd-ap3-rows');
-  for (const story of features) {
+  for (const story of profile.stories) {
     const row=element('article','pd-ap3-row');
     row.id=story.id;
     const copy=element('div','pd-ap3-copy');
@@ -120,7 +135,7 @@ export function renderAir3Details(section, product, showPhoto, viewportVideo) {
     const media=element('section','pd-ap3-support');
     media.id='product-video';
     media.append(element('h3','','Hình ảnh và video do cửa hàng cung cấp'));
-    if(product.realPhoto) media.append(photo(product.realPhoto,'Ảnh thực tế Air 3 do Hoàng Trường Audio cung cấp'));
+    if(product.realPhoto) media.append(photo(product.realPhoto,`Ảnh thực tế ${product.name} do Hoàng Trường Audio cung cấp`));
     if(product.videoUrl) {
       const video=Object.assign(element('video','pd-product-video'),{controls:true,preload:'none',playsInline:true,src:product.videoUrl});
       if(product.realPhoto) video.poster=product.realPhoto;

@@ -6,7 +6,8 @@
     const image = (src, alt, className = '') => { const e = node('img', className); e.src = src; e.alt = alt; e.loading = 'lazy'; e.decoding = 'async'; e.width = src.includes('product.webp') ? 1254 : 1536; e.height = src.includes('product.webp') ? 1254 : 1024; if(src.includes('lifestyle-1536.webp')) { e.srcset = [640,1024,1536].map(w=>`${src.replace('1536',w)} ${w}w`).join(','); e.sizes='(max-width:760px) 100vw, 80vw'; } return e; };
     const title = (lines, className = '') => { const e = node('h2', className); lines.forEach((line, i) => { if (i) e.append(document.createElement('br')); e.append(document.createTextNode(line)); }); return e; };
     const small = (text) => node('p', 'eyebrow', text);
-    let air3Observer;
+    const featuredProducts = new Set(['ap3','ap2','ap4-anc','pro2','pro2-anc']);
+    let featureObserver;
     function showPhoto(src, alt, caption = alt) {
       const current = document.getElementById('gallery-image');
       current.src = src;
@@ -30,16 +31,19 @@
       }));
     }
 
-    function air3Description(product) {
+    function featureDescription(product) {
       const section = node('section','pd-ap3-detail');
-      section.setAttribute('aria-label','Tính năng Air 3');
+      section.setAttribute('aria-label',`Tính năng ${product.name}`);
       section.id='product-essentials';
       root.replaceChildren(section);
       let loading;
       const load = () => {
-        air3Observer?.disconnect();
-        return loading ??= import('./ap3-detail.js?v=2').then(({renderAir3Details}) => {
-          if (section.isConnected) renderAir3Details(section,product,showPhoto,viewportVideo);
+        featureObserver?.disconnect();
+        return loading ??= Promise.all([
+          import('./ap3-detail.js?v=3'),
+          product.id==='ap3' ? undefined : import('./product-feature-stories.js?v=1')
+        ]).then(([{renderProductFeatures}, content]) => {
+          if (section.isConnected) renderProductFeatures(section,product,showPhoto,viewportVideo,content?.productFeatureStories[product.id]);
         }).catch(() => {
           if (section.isConnected) render(product,true);
         });
@@ -49,10 +53,10 @@
         load();
         return;
       }
-      air3Observer = new IntersectionObserver(entries => {
+      featureObserver = new IntersectionObserver(entries => {
         if (section.isConnected && entries.some(entry => entry.isIntersecting)) load();
       }, { root:document.getElementById('detail'),rootMargin:'0px 0px 60px' });
-      air3Observer.observe(section);
+      featureObserver.observe(section);
     }
 
     function renderFaq(d) {
@@ -84,11 +88,11 @@
       videoCleanups.push(()=>{disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',update);video.removeEventListener('pause',onPause);video.removeEventListener('play',onPlay);video.removeEventListener('ended',onEnd);pause();});
     }
     function render(product, useLegacyDescription = false) {
-      air3Observer?.disconnect();
+      featureObserver?.disconnect();
       stopVideos();
       const d = product.details, fragment = document.createDocumentFragment();
-      if (product.id === 'ap3' && !useLegacyDescription) {
-        air3Description(product);
+      if (!product.custom && featuredProducts.has(product.id) && !useLegacyDescription) {
+        featureDescription(product);
         renderFaq(d);
         return;
       }
