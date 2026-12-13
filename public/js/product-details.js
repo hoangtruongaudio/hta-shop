@@ -21,6 +21,7 @@
       quickLinks.replaceChildren(...[['Popup & xem pin','product-popup'],['Mic & thời lượng pin','product-mic']].map(([label,id]) => {
         const button = node('button','',label);
         button.type = 'button';
+        button.dataset.featureTarget=id;
         button.addEventListener('click', async () => {
           await prepare();
           document.getElementById(id)?.scrollIntoView({
@@ -31,24 +32,33 @@
       }));
     }
 
-    function featureDescription(product) {
+    function featureDescription(product, append = false) {
       const section = node('section','pd-ap3-detail');
       section.setAttribute('aria-label',`Tính năng ${product.name}`);
       section.id='product-essentials';
-      root.replaceChildren(section);
+      if (append) root.append(section);
+      else root.replaceChildren(section);
       let loading;
       const load = () => {
         featureObserver?.disconnect();
         return loading ??= Promise.all([
-          import('./ap3-detail.js?v=3'),
-          product.id==='ap3' ? undefined : import('./product-feature-stories.js?v=1')
-        ]).then(([{renderProductFeatures}, content]) => {
-          if (section.isConnected) renderProductFeatures(section,product,showPhoto,viewportVideo,content?.productFeatureStories[product.id]);
+          import('./ap3-detail.js?v=5'),
+          fetch('/api/product-content?id='+encodeURIComponent(product.id),{signal:AbortSignal.timeout(3000)})
+            .then(response=>response.ok ? response.json() : null).catch(()=>null)
+        ]).then(([{renderProductFeatures,resolveProductFeatures}, saved]) => {
+          if (!section.isConnected || (append && !saved?.content?.stories.length && !saved?.content?.intro)) return;
+          const profile=resolveProductFeatures(product,saved?.content);
+          renderProductFeatures(section,product,showPhoto,viewportVideo,profile);
+          if (!append) {
+            for (const button of document.querySelectorAll('#detail-tags [data-feature-target]')) {
+              button.hidden=!profile.stories.some(story=>story.id===button.dataset.featureTarget);
+            }
+          }
         }).catch(() => {
-          if (section.isConnected) render(product,true);
+          if (section.isConnected && !append) render(product,true);
         });
       };
-      setQuickLinks(load);
+      if (!append) setQuickLinks(load);
       if (!('IntersectionObserver' in window)) {
         load();
         return;
@@ -100,7 +110,7 @@
         const block=node('section','pd-real-media');block.append(small('CHI TIẾT SẢN PHẨM'),title([product.name]),image(product.realPhoto||product.media.product,product.name),node('p','custom-description',product.description));
         const frame=node('section','pd-real-media');frame.append(title(['Video sản phẩm.']));
         if(product.videoUrl){const v=node('video','pd-product-video');v.src=product.videoUrl;v.controls=true;v.preload='none';v.setAttribute('playsinline','');viewportVideo(v);frame.append(v);}else{frame.append(node('div','pd-video-placeholder','Video sản phẩm · Chưa có video'));}
-        root.replaceChildren(block,frame);faqRoot.replaceChildren();return;
+        root.replaceChildren(block,frame);faqRoot.replaceChildren();featureDescription(product,true);return;
       }
       const guide = product.purchaseGuide;
       if (guide) {

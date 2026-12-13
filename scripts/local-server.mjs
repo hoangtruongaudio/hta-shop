@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
 import { openLocalDatabase } from '../server/local-database.mjs';
 import { handleOrder, telegramReady } from '../server/orders.mjs';
+import { MEDIA_MAX, productImage, uploadProductImage } from '../server/product-media.mjs';
 import { handleApi } from '../server/api.mjs';
 import { renderPage, seoFile } from '../server/pages.mjs';
 import { localAdmin } from '../server/local-auth.mjs';
@@ -43,8 +44,15 @@ export function createLocalServer({ databasePath, env, fetchImpl = fetch } = {})
       const url = new URL(req.url || '/', origin);
       if (url.origin !== origin) return reply(res, 400, { ok: false, message: 'Đường dẫn chưa hợp lệ.' });
       const ctx = { db: database.db, env: settings(), authMode:'local', localAuth:auth, fetchImpl, clientKey:req.socket.remoteAddress || 'local' };
+      if (url.pathname.startsWith('/media/')) {
+        const response = await productImage(new Request(url,{method:req.method}),database.db);
+        res.writeHead(response.status,Object.fromEntries(response.headers));
+        return res.end(Buffer.from(await response.arrayBuffer()));
+      }
       if (url.pathname.startsWith('/api/')) {
-        const maxBody = url.pathname === '/api/orders' ? 12000 : 24000;
+        const uploadImage = url.pathname === '/api/admin/media';
+        const maxBody = uploadImage ? MEDIA_MAX : url.pathname === '/api/orders' ? 12000
+          : url.pathname === '/api/admin/catalog' ? 512000 : url.pathname === '/api/admin/product-content' ? 128000 : 24000;
         if (Number(req.headers['content-length']) > maxBody) { req.resume(); return reply(res,413,{ok:false,message:'Nội dung quá dài.'}); }
         const chunks=[]; let bytes=0;
         for await (const chunk of req) { bytes+=chunk.length; if(bytes<=maxBody) chunks.push(chunk); else chunks.length=0; }
@@ -52,7 +60,7 @@ export function createLocalServer({ databasePath, env, fetchImpl = fetch } = {})
         const headers=new Headers();
         for(const [k,v] of Object.entries(req.headers)) if(typeof v==='string') headers.set(k,v);
         const request=new Request(url,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});
-        const response=await handleApi(request,ctx);
+        const response = uploadImage ? await uploadProductImage(request,ctx) : await handleApi(request,ctx);
         res.writeHead(response.status,Object.fromEntries(response.headers)); return res.end(Buffer.from(await response.arrayBuffer()));
       }
       if (['GET','HEAD'].includes(req.method) && (url.pathname==='/' || url.pathname.startsWith('/san-pham/') || url.pathname.startsWith('/chinh-sach/') || url.pathname==='/tra-cuu' || url.pathname==='/robots.txt' || url.pathname==='/sitemap.xml')) {

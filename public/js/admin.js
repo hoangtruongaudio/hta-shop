@@ -45,16 +45,16 @@
       throw Error('Ảnh nhiều chi tiết vẫn trên 300 KB sau nén. Hãy chọn ảnh nhỏ hơn.');
     }finally{URL.revokeObjectURL(url);}
   }
-  function imageField(label,name,value){
+  function imageField(label,name,value,onChange){
     const box=node('div',undefined,'wide admin-image-field'),title=node('strong',label),input=node('input'),preview=node('img'),file=node('input'),status=node('span','Ảnh được nén trước khi tải lên.','upload-status');
     input.type='hidden';input.name=name;input.value=value||'';
     preview.alt=label;preview.hidden=!value;if(value)preview.src=value;
     file.type='file';file.accept='image/jpeg,image/png,image/webp';file.setAttribute('aria-label',label+' từ máy');
     file.addEventListener('change',async()=>{if(!file.files[0])return;uploading++;file.disabled=true;status.textContent='Đang nén và tải ảnh…';
-      try{const blob=await compressedImage(file.files[0]);const response=await fetch('/api/admin/media',{method:'POST',headers:{'content-type':blob.type,'x-hta-admin':'1'},body:blob,signal:AbortSignal.timeout(30000)});const result=await response.json();if(!response.ok)throw Error(result.message||'Chưa tải được ảnh.');input.value=result.url;preview.src=result.url;preview.hidden=false;status.textContent='Đã tải ảnh · '+Math.round(result.size/1024)+' KB. Bấm Lưu danh mục để áp dụng.';}
+      try{const blob=await compressedImage(file.files[0]);const response=await fetch('/api/admin/media',{method:'POST',headers:{'content-type':blob.type,'x-hta-admin':'1'},body:blob,signal:AbortSignal.timeout(30000)});const result=await response.json();if(!response.ok)throw Error(result.message||'Chưa tải được ảnh.');input.value=result.url;preview.src=result.url;preview.hidden=false;status.textContent='Đã tải ảnh · '+Math.round(result.size/1024)+' KB. Bấm Lưu để áp dụng.';onChange?.(result.url);}
       catch(e){status.textContent=e.message;}finally{uploading--;file.disabled=false;file.value='';}
     });
-    const clear=node('button','Bỏ ảnh đã chọn','outline-button');clear.type='button';clear.addEventListener('click',()=>{input.value='';preview.removeAttribute('src');preview.hidden=true;status.textContent='Đã bỏ chọn. Bấm Lưu để áp dụng.';});
+    const clear=node('button','Bỏ ảnh đã chọn','outline-button');clear.type='button';clear.addEventListener('click',()=>{input.value='';preview.removeAttribute('src');preview.hidden=true;status.textContent='Đã bỏ chọn. Bấm Lưu để áp dụng.';onChange?.('');});
     box.append(title,preview,file,clear,input,status);return box;
   }
   function videoField(value){
@@ -93,7 +93,20 @@
   }
 
   function field(label,name,value,type='text',wide=false){const l=node('label',label,wide?'wide':'');const input=node(type==='textarea'?'textarea':'input');input.name=name;input.value=value??'';if(type!=='textarea')input.type=type;input.required=!['originalPrice','realPhoto','videoUrl','popupPhoto','micAudioUrl','micTestNotes','batteryMusic','batteryCalls','batteryCase','batteryConditions','batteryTestDate'].includes(name);if(type==='number'){input.min='1000';input.max='100000000';input.step='1';}l.append(input);return l;}
-  function renderCatalog(){const fragment=document.createDocumentFragment();catalog.products.forEach((p,index)=>{const d=node('details',undefined,'admin-product-editor');d.dataset.id=p.id;d.open=index===0;d.append(node('summary',p.name));const fields=node('div',undefined,'admin-product-fields');fields.append(field('Tên sản phẩm','name',p.name),field('Giá bán / giá sale (VND)','price',p.price,'number'),field('Giá gốc trước giảm (VND, để trống nếu không sale)','originalPrice',p.originalPrice,'number'),field('Câu giới thiệu ngắn','tagline',p.tagline,'text',true),field('Mô tả chính','description',p.description,'textarea',true),imageField('Ảnh sản phẩm từ máy','realPhoto',p.realPhoto),videoField(p.videoUrl));fields.append(imageField('Ảnh popup trên điện thoại','popupPhoto',p.popupPhoto),field('Bản thu mic thật (.mp3/.m4a/.wav, đường dẫn)','micAudioUrl',p.micAudioUrl,'text',true),field('Điện thoại, ứng dụng, môi trường và ngày thử mic','micTestNotes',p.micTestNotes,'textarea',true),field('Pin nghe nhạc đã đo (ví dụ: khoảng … giờ)','batteryMusic',p.batteryMusic),field('Pin đàm thoại đã đo','batteryCalls',p.batteryCalls),field('Hộp sạc: số lần sạc / tổng thời gian đã đo','batteryCase',p.batteryCase,'text',true),field('Điều kiện đo: máy, âm lượng, ANC, lô hàng','batteryConditions',p.batteryConditions,'textarea',true),field('Ngày đo pin','batteryTestDate',p.batteryTestDate,'date',true));d.append(fields);const l=node('label',undefined,'admin-checkbox'),check=node('input');check.type='checkbox';check.name='available';check.checked=p.available!==false;l.append(check,document.createTextNode('Nhận đặt hàng mẫu này'));d.append(l);d.append(checkbox('visible','Hiển thị trên trang bán hàng',p.visible!==false));fragment.append(d);});$('product-editors').replaceChildren(fragment);for(const key of ['phone','email','address'])$('store-editor').elements[key].value=catalog.store[key];$('store-editor').elements.demoPricing.checked=catalog.store.demoPricing;$('store-editor').elements.freeShipping.checked=catalog.store.freeShipping===true;}
+  function contentButton(product){
+    const button=node('button','Chỉnh mục Đặc điểm','outline-button admin-content-launch');
+    button.type='button';
+    button.addEventListener('click',async()=>{
+      button.disabled=true;
+      try{
+        const {openProductContent}=await import('./admin-product-content.js?v=2');
+        await openProductContent(product,{api,imageField,busy:()=>Boolean(uploading)});
+      }catch(e){message(e.message);}
+      finally{button.disabled=false;}
+    });
+    return button;
+  }
+  function renderCatalog(){const fragment=document.createDocumentFragment();catalog.products.forEach((p,index)=>{const d=node('details',undefined,'admin-product-editor');d.dataset.id=p.id;d.open=index===0;d.append(node('summary',p.name),contentButton(p));const fields=node('div',undefined,'admin-product-fields');fields.append(field('Tên sản phẩm','name',p.name),field('Giá bán / giá sale (VND)','price',p.price,'number'),field('Giá gốc trước giảm (VND, để trống nếu không sale)','originalPrice',p.originalPrice,'number'),field('Câu giới thiệu ngắn','tagline',p.tagline,'text',true),field('Mô tả chính','description',p.description,'textarea',true),imageField('Ảnh sản phẩm từ máy','realPhoto',p.realPhoto),videoField(p.videoUrl));fields.append(imageField('Ảnh popup trên điện thoại','popupPhoto',p.popupPhoto),field('Bản thu mic thật (.mp3/.m4a/.wav, đường dẫn)','micAudioUrl',p.micAudioUrl,'text',true),field('Điện thoại, ứng dụng, môi trường và ngày thử mic','micTestNotes',p.micTestNotes,'textarea',true),field('Pin nghe nhạc đã đo (ví dụ: khoảng … giờ)','batteryMusic',p.batteryMusic),field('Pin đàm thoại đã đo','batteryCalls',p.batteryCalls),field('Hộp sạc: số lần sạc / tổng thời gian đã đo','batteryCase',p.batteryCase,'text',true),field('Điều kiện đo: máy, âm lượng, ANC, lô hàng','batteryConditions',p.batteryConditions,'textarea',true),field('Ngày đo pin','batteryTestDate',p.batteryTestDate,'date',true));d.append(fields);const l=node('label',undefined,'admin-checkbox'),check=node('input');check.type='checkbox';check.name='available';check.checked=p.available!==false;l.append(check,document.createTextNode('Nhận đặt hàng mẫu này'));d.append(l);d.append(checkbox('visible','Hiển thị trên trang bán hàng',p.visible!==false));fragment.append(d);});$('product-editors').replaceChildren(fragment);for(const key of ['phone','email','address'])$('store-editor').elements[key].value=catalog.store[key];$('store-editor').elements.demoPricing.checked=catalog.store.demoPricing;$('store-editor').elements.freeShipping.checked=catalog.store.freeShipping===true;}
   function productEdits(){return Object.fromEntries([...document.querySelectorAll('.admin-product-editor')].map(d=>{const values={};for(const input of d.querySelectorAll('input,textarea'))if(input.name)values[input.name]=input.type==='checkbox'?input.checked:input.name==='price'?Number(input.value):input.name==='originalPrice'?(input.value===''?null:Number(input.value)):input.value;return [d.dataset.id,values];}));}
   function storeEdits(){const form=$('store-editor');return {phone:form.elements.phone.value.trim(),email:form.elements.email.value.trim(),address:form.elements.address.value.trim(),demoPricing:form.elements.demoPricing.checked,freeShipping:form.elements.freeShipping.checked};}
   for(const id of ['product-editor','store-editor'])$(id).addEventListener('submit',async event=>{event.preventDefault();if(uploading){message('Chờ ảnh/video tải xong trước khi lưu.');return;}const button=event.target.querySelector('button[type="submit"],button:not([type])');button.disabled=true;try{catalog=await api('catalog','PUT',{products:productEdits(),store:storeEdits()});message('Đã lưu. Trang bán hàng và giá tính đơn đã cập nhật; tải lại trang bán hàng để xem.');renderCatalog();}catch(e){message(e.message);}finally{button.disabled=false;}});
@@ -102,6 +115,15 @@
   document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-panel]').forEach(b=>{b.setAttribute('aria-pressed',String(b===button));$('panel-'+b.dataset.panel).hidden=b!==button;});message('');}));
   $('local-login').addEventListener('submit',async event=>{event.preventDefault();try{await api('login','POST',{password:event.target.elements.password.value});event.target.reset();await start();}catch(e){message(e.message);}});
   $('admin-logout').addEventListener('click',async()=>{if(hosted){location.assign('/signout-with-chatgpt?return_to=%2Fquan-tri');return;}try{await api('logout','POST',{});showLogin(false);}catch(e){message(e.message);}});
-  async function start(){const session=await api('session');hosted=session.identity.hosted;$('admin-login').hidden=true;$('admin-workspace').hidden=false;$('admin-logout').hidden=false;$('admin-identity').textContent=session.identity.name;message('');catalog=await api('catalog');renderCatalog();installCreate();await Promise.all([loadOrders(),telegramStatus()]);}
+  function openLinkedProduct(){
+    const id=new URLSearchParams(location.search).get('product');
+    if(!id)return;
+    const editor=[...$('product-editors').children].find(row=>row.dataset.id===id);
+    if(!editor)return;
+    document.querySelector('[data-panel="products"]').click();
+    editor.open=true;
+    editor.querySelector('.admin-content-launch').click();
+  }
+  async function start(){const session=await api('session');hosted=session.identity.hosted;$('admin-login').hidden=true;$('admin-workspace').hidden=false;$('admin-logout').hidden=false;$('admin-identity').textContent=session.identity.name;message('');catalog=await api('catalog');renderCatalog();installCreate();openLinkedProduct();await Promise.all([loadOrders(),telegramStatus()]);}
   start().catch(e=>{if($('admin-login').hidden)message(e.message);});
 })();
