@@ -104,3 +104,8 @@
   .pd-ap3-row { scroll-margin-top: 118px; }
   .pd-ap3-support { margin-top: 28px; padding: 18px; }
 }
+.pd-feature-text { white-space: pre-line; overflow-wrap: anywhere; }
+.pd-ap3-row.pd-feature-text-only { grid-template-columns: minmax(0,1fr); }
+.pd-feature-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.pd-feature-photos > :only-child { grid-column: 1 / -1; }
+.pd-feature-photos .pd-ap3-zoom { aspect-ratio: 4 / 3; }

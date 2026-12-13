@@ -1,3 +1,5 @@
+import { productFeatureStories } from './product-feature-stories.js?v=1';
+
 const assets='/assets/products/ap3/details/';
 const features = [
   {id:'ap3-sound',icon:'audio',label:'Âm thanh',title:'Đắm mình trong từng giai điệu.',
@@ -51,10 +53,23 @@ function photo(src, alt, sizes='(max-width: 760px) 88vw, 500px') {
   return Object.assign(element('img'),{loading:'lazy',decoding:'async',alt,sizes,src});
 }
 
-function featureFigure(story, product, showPhoto) {
+export const defaultFeatureHeading = 'Tính năng theo cách bạn dùng.';
+
+export function featureFigure(story, product, showPhoto) {
+  if (!story.photos?.length && story.hideDefaultImage) return null;
   const figure=element('figure','pd-ap3-figure');
-  if (story.id==='product-popup' && product.popupPhoto) {
-    figure.append(photo(product.popupPhoto,`Ảnh popup ${product.name} do Hoàng Trường Audio cung cấp`),
+  if (story.photos?.length) {
+    figure.classList.add('pd-feature-photos');
+    for (const {src,alt} of story.photos) {
+      const zoom=element('button','pd-ap3-zoom');
+      zoom.type='button';
+      zoom.setAttribute('aria-label','Phóng lớn: '+alt);
+      zoom.append(photo(src,alt));
+      zoom.addEventListener('click',()=>showPhoto(src,alt));
+      figure.append(zoom);
+    }
+  } else if (story.id==='product-popup' && featurePopupPhoto(product)) {
+    figure.append(photo(featurePopupPhoto(product),`Ảnh popup ${product.name} do Hoàng Trường Audio cung cấp`),
       element('figcaption','','Ảnh do cửa hàng cung cấp. Giao diện tùy điện thoại và phiên bản.'));
   } else if (story.photo || story.lifestyle) {
     const stem=story.photo==='stem';
@@ -74,12 +89,12 @@ function featureFigure(story, product, showPhoto) {
     zoom.append(img,cue);
     zoom.addEventListener('click',()=>showPhoto(full,story.alt,caption));
     figure.append(zoom,element('figcaption','',caption));
-  } else {
+  } else if (story.icon) {
     const frame=element('div','pd-ap3-diagram');
     frame.append(diagram(story.icon,story.alt));
     figure.append(frame,element('figcaption','','Minh họa tính năng.'));
   }
-  return figure;
+  return figure.childElementCount ? figure : null;
 }
 
 function addEvidence(copy, id, product) {
@@ -107,6 +122,19 @@ function addEvidence(copy, id, product) {
 
 const air3 = {label:'AIR 3',intro:'Từ lúc ghép đôi, nghe và gọi cho tới khi cất tai nghe vào hộp.',stories:features};
 
+export function defaultProductFeatures(product) {
+  if (product.id==='ap3') return air3;
+  if (Object.hasOwn(productFeatureStories,product.id)) return productFeatureStories[product.id];
+  return {label:product.name,intro:'',stories:[]};
+}
+
+export function resolveProductFeatures(product,content) {
+  const profile = defaultProductFeatures(product);
+  if (!content) return profile;
+  const original = new Map(profile.stories.map(story => [story.id,story]));
+  return {...profile,heading:content.heading,intro:content.intro,stories:content.stories.map(story => ({...original.get(story.id),...story}))};
+}
+
 const mismatchedProMedia = new Set([
   '/media/9d04fd64-3b35-4b70-9a78-09d2f9669ac2', // Generic AirPods Pro pairing artwork.
   '/videos/0f94facb-9292-444e-af6b-c0f7665e0b49.mp4' // ZENZ ANC video.
@@ -115,23 +143,32 @@ function reviewedMedia(url) {
   return url && !mismatchedProMedia.has(new URL(url,document.baseURI).pathname) ? url : '';
 }
 
-export function renderProductFeatures(section, product, showPhoto, viewportVideo, profile=air3) {
-  if (product.id==='pro2-anc') product={...product,popupPhoto:reviewedMedia(product.popupPhoto),videoUrl:reviewedMedia(product.videoUrl)};
+function featurePopupPhoto(product) {
+  return product.id==='pro2-anc' ? reviewedMedia(product.popupPhoto) : product.popupPhoto;
+}
+
+export function renderProductFeatures(section, product, showPhoto, viewportVideo, profile=defaultProductFeatures(product)) {
+  if (product.id==='pro2-anc') product={...product,videoUrl:reviewedMedia(product.videoUrl)};
   const header=element('header','pd-ap3-heading');
-  header.append(element('p','eyebrow',profile.label),element('h2','','Tính năng theo cách bạn dùng.'),
+  header.append(element('p','eyebrow',profile.label),element('h2','',profile.heading || defaultFeatureHeading),
     element('p','pd-body',profile.intro));
   const rows=element('div','pd-ap3-rows');
   for (const story of profile.stories) {
     const row=element('article','pd-ap3-row');
     row.id=story.id;
     const copy=element('div','pd-ap3-copy');
-    copy.append(element('p','eyebrow',story.label),element('h3','',story.title),element('p','pd-body',story.text));
+    if (story.label) copy.append(element('p','eyebrow',story.label));
+    copy.append(element('h3','',story.title));
+    if (story.text) copy.append(element('p','pd-body pd-feature-text',story.text));
     addEvidence(copy,story.id,product);
-    row.append(featureFigure(story,product,showPhoto),copy);
+    const figure=featureFigure(story,product,showPhoto);
+    if (figure) row.append(figure);
+    else row.classList.add('pd-feature-text-only');
+    row.append(copy);
     rows.append(row);
   }
   section.replaceChildren(header,rows);
-  if (product.realPhoto || product.videoUrl) {
+  if (!product.custom && (product.realPhoto || product.videoUrl)) {
     const media=element('section','pd-ap3-support');
     media.id='product-video';
     media.append(element('h3','','Hình ảnh và video do cửa hàng cung cấp'));

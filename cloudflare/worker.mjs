@@ -50,7 +50,7 @@ export async function fetchSite(request,env){
       if(path==='/api/admin/videos')return await uploadProductVideo(request,context);
       if(path==='/api/admin/media')return await uploadProductImage(request,context);
       if(!['GET','HEAD'].includes(request.method)){
-        request=await bounded(request,path==='/api/orders'?12000:path==='/api/admin/catalog'?512000:24000);
+        request=await bounded(request,path==='/api/orders'?12000:path==='/api/admin/catalog'?512000:path==='/api/admin/product-content'?128000:24000);
         if(!request)return json({ok:false,message:'Nội dung quá dài.'},413);
       }
       if(path==='/api/admin/login'&&request.method==='POST')return login(request,context);

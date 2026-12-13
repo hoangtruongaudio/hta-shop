@@ -1,3 +1,4 @@
+import { readProductContent, writeProductContent } from './product-content.mjs';
 import { handleChat, handleAdminChat } from './chatbot.mjs';
 import { attributeChatOrder } from './chatbot-store.mjs';
 import { lookupOrder } from './order-tracking.mjs';
@@ -39,6 +40,16 @@ export async function handleApi(request, ctx) {
     if (path === '/api/admin/session') return json({ok:true,identity});
     if (path === '/api/admin/logout' && request.method === 'POST') return json({ok:true},200,{'set-cookie':'hta_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'});
     if(path==='/api/admin/products'&&request.method==='POST'){try{return json({ok:true,...await saveCatalog(db,{create:await body(request)})});}catch(e){return json({ok:false,message:e.message},400);}}
+    if (path === '/api/admin/product-content' && ['GET','PUT'].includes(request.method)) {
+      const current = await readProductContent(db,url.searchParams.get('id'),true);
+      if (!current) return json({ok:false,message:'Không tìm thấy sản phẩm.'},404);
+      if (request.method === 'GET') return json(current.record);
+      try {
+        const record = await writeProductContent(db,current,await body(request,128000));
+        if (!record) return json({ok:false,message:'Nội dung đã thay đổi ở cửa sổ khác. Hãy sao chép phần đang sửa và mở lại trình chỉnh sửa.'},409);
+        return json(record);
+      } catch (error) { return json({ok:false,message:error.message},400); }
+    }
     if (path === '/api/admin/catalog') {
       if (request.method === 'GET') return json(await getCatalog(db,true));
       if (request.method === 'PUT') { try { return json({ok:true,...await saveCatalog(db, await body(request,512000))}); } catch (e) { return json({ok:false,message:e.message},400); } }
@@ -78,6 +89,10 @@ export async function handleApi(request, ctx) {
       return json({ok:true,...await retryNotifications({db,orders,env,fetchImpl},{requestId,force:Boolean(requestId)})});
     }
     return json({ok:false},405);
+  }
+  if (path === '/api/product-content' && request.method === 'GET') {
+    const current = await readProductContent(db,url.searchParams.get('id'));
+    return current ? json({content:current.record.content}) : json({ok:false},404);
   }
   if (path === '/api/catalog' && request.method === 'GET') return json(await getCatalog(db));
   if (path === '/api/track' && request.method === 'POST') {
